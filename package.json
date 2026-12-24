@@ -1,0 +1,68 @@
+{
+  "name": "one-switch",
+  "version": "0.1.0",
+  "description": "One Switch: your webcam becomes an accessibility switch. Find the face action your body does most reliably (Presage SmartSpectra SDK), then type, talk and play with one switch.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node scripts/build.js && node scripts/start.js",
+    "spike": "node scripts/spike.js",
+    "spike:analyze": "node scripts/spike-analyze.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "analyze": "node scripts/analyze-recording.js",
+    "dist": "node scripts/build.js && electron-builder --win"
+  },
+  "homepage": "https://github.com/PawanBhandari03/one-switch",
+  "build": {
+    "appId": "com.pawanbhandari.oneswitch",
+    "productName": "One Switch",
+    "copyright": "Copyright (c) 2026 Pawan Bhandari",
+    "directories": { "output": "release" },
+    "asar": false,
+    "files": [
+      "package.json",
+      "src/**/*",
+      "dist/**/*",
+      "assets/**/*",
+      "samples/**/*",
+      "!**/*.map",
+      "!node_modules/@smartspectra/node-sdk-darwin-arm64/**",
+      "!node_modules/@smartspectra/node-sdk-linux-x64/**",
+      "!node_modules/@smartspectra/node-sdk-linux-arm64/**"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "OneSwitch-Setup-${version}.exe",
+      "shortcutName": "One Switch"
+    },
+    "portable": { "artifactName": "OneSwitch-Portable-${version}.exe" },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false
+    },
+    "npmRebuild": false
+  },
+  "author": "Pawan Bhandari",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@smartspectra/node-sdk": "^3.5.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  }
+}
