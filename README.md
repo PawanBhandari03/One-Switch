@@ -66,7 +66,7 @@ npm start
 - **Retention and deletion.** Data is kept until you delete it: **Settings → Delete all my data** removes the settings and every recording; **Open data folder** shows the files.
 - **SDK telemetry and network.** SDK telemetry is switched off. When the camera starts, the SDK contacts Presage to check the API key and credits and to authorize the requested measurements. Speech uses Windows' built-in voices.
 - **Not medical.** One Switch is an everyday accessibility tool. It makes no diagnosis and no health claims, and it is meant for a person choosing to use their own face as a switch, never for monitoring anyone.
-- **Honest limits.** Tested by me, on my own face (two sessions in [docs/VALIDATION.md](docs/VALIDATION.md)); it is not certified assistive technology. It needs reasonable light and a face that stays roughly in view. Glasses, facial hair, and conditions that affect facial movement can change which action works best, which is exactly why the game measures all four instead of assuming one.
+- **Honest limits.** Tested by me, on my own face (three sessions and a use test in [docs/VALIDATION.md](docs/VALIDATION.md)). In real conversation a smile switch picked something twice in a few minutes, so pick Rest before chatting, or choose the eyebrow raise; it is not certified assistive technology. It needs reasonable light and a face that stays roughly in view. Glasses, facial hair, and conditions that affect facial movement can change which action works best, which is exactly why the game measures all four instead of assuming one.
 
 ## Project layout
 
