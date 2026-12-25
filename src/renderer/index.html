@@ -9,8 +9,40 @@
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
+  <!-- Icon set (inline so it works offline) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 48 48">
+        <rect width="48" height="48" rx="13" fill="#141c2e"/>
+        <circle cx="24" cy="24" r="15" fill="none" stroke="#ffd21f" stroke-width="4.5"/>
+        <path d="M17.5 25.5 Q24 32 30.5 25.5" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8.5h8M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="9" r="1.7" fill="currentColor"/><circle cx="12" cy="9" r="1.7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="9" r="1.7" fill="currentColor"/><circle cx="8" cy="15" r="1.7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="15" r="1.7" fill="currentColor"/><circle cx="16" cy="15" r="1.7" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 14h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="a-blink" viewBox="0 0 24 24"><path d="M3 12.5q9 6 18 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6.5 15.2l-1.3 2M12 16.4v2.4M17.5 15.2l1.3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="a-brow" viewBox="0 0 24 24"><path d="M4 7.5q4-3.5 8 0M12 7.5q4-3.5 8 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><ellipse cx="8" cy="14" rx="3.2" ry="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="16" cy="14" rx="3.2" ry="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="a-mouth" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="7" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+      <symbol id="a-smile" viewBox="0 0 24 24"><path d="M4.5 10.5q7.5 10 15 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 10.5q7.5 3 15 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
   <header class="topbar">
-    <div class="brand"><span class="brand-dot"></span>One Switch</div>
+    <button class="brand" id="btnBrand" title="One Switch">
+      <svg class="logo"><use href="#i-logo"/></svg>
+      <span class="brand-text"><b>One Switch</b><small>your face is the button</small></span>
+    </button>
     <div class="chips">
       <div class="chip" id="camChip" hidden><span class="live-dot"></span><span id="camChipText">Camera on</span></div>
       <div class="chip" id="faceChip" hidden><span id="faceChipText">Face</span></div>
@@ -21,67 +53,149 @@
     </div>
     <div class="top-actions">
       <button class="ghost" id="btnStopCam" hidden>Turn camera off</button>
-      <button class="ghost" id="btnSettings">Settings</button>
+      <button class="ghost icon-btn" id="btnSettings"><svg class="ico"><use href="#i-gear"/></svg><span>Settings</span></button>
     </div>
   </header>
 
   <main>
-    <!-- Welcome -->
+    <!-- Welcome: the landing page -->
     <section class="screen" id="s-welcome">
-      <div class="welcome">
-        <div class="welcome-text">
-          <p class="eyebrow">Hands-free · voice-free · one small face action</p>
-          <h1>Your webcam becomes<br>an accessibility switch.</h1>
-          <p class="lead">People who can't use a keyboard, mouse or touch screen often use a <b>switch</b>: one big button and a highlight that steps through the choices. One Switch makes that button out of the face action <b>your</b> body does most reliably, found and measured in a short game.</p>
-          <ol class="steps">
-            <li><b>Find your switch.</b> A 2½-minute game tests four face actions and measures each one: how often it works, how often it fires by itself, how fast you are.</li>
-            <li><b>Pick by waiting.</b> The highlight steps through the choices at your own speed. Do your action to choose.</li>
-            <li><b>Talk and play.</b> Speak phrases out loud, spell words, play Connect Four.</li>
-          </ol>
-        </div>
-        <div class="consent card">
-          <h2>Before the camera turns on</h2>
-          <ul class="consent-list">
-            <li>The <b>Presage SmartSpectra SDK</b> reads face points, blinks, talking and expressions from your camera, on this computer.</li>
-            <li><b>No video is saved or uploaded.</b> The live picture is only shown to you.</li>
-            <li>Only numbers from the "Find your switch" game are saved, on this computer, and you can delete them in Settings. SDK telemetry is off.</li>
-            <li>The camera is on only while you use One Switch, and there is always a <b>Turn camera off</b> button.</li>
-          </ul>
-          <label class="field">Camera
-            <select id="cameraSelect"></select>
-          </label>
-          <label class="check"><input type="checkbox" id="consentTick"> I agree to turn on the camera while I use One Switch.</label>
-          <div class="btn-row">
-            <button class="primary" id="btnStart" disabled>Turn on camera</button>
+      <div class="wrap">
+        <div class="hero">
+          <div class="hero-text">
+            <p class="eyebrow">An accessibility switch · built on Presage SmartSpectra</p>
+            <h1 class="display">Your face is<br>the <span class="hl">button</span>.</h1>
+            <p class="lead">People who can't use a keyboard, mouse or touch screen use a <b>switch</b>: one button, and a highlight that steps through the choices. One Switch turns your webcam into that switch, using the one face action <b>your</b> body does most reliably, found and measured in a 2½-minute game.</p>
+            <div class="cta-row">
+              <button class="primary big" id="btnFind">Find my switch <svg class="ico"><use href="#i-arrow"/></svg></button>
+              <button class="ghost big" id="btnSample"><svg class="ico"><use href="#i-play"/></svg>Watch a recorded session<span class="dim"> · no camera</span></button>
+            </div>
+            <p class="small muted cta-note">Or <button class="link" id="btnSpace">use the spacebar as the switch</button>. Free, private, runs on this computer.</p>
           </div>
-          <p class="note" id="keyNote"></p>
-          <div class="alt">
-            <span>No camera?</span>
-            <button class="link" id="btnSample">Watch a recorded session</button>
-            <span>·</span>
-            <button class="link" id="btnSpace">Use the spacebar as the switch</button>
+
+          <div class="hero-demo" id="heroDemo" aria-label="Animated example: a smile picks Thank you">
+            <div class="demo-top">
+              <svg class="demo-face" viewBox="0 0 200 220" aria-hidden="true">
+                <path class="df-head" d="M100 14 C150 14 178 52 178 108 C178 168 144 206 100 206 C56 206 22 168 22 108 C22 52 50 14 100 14 Z"/>
+                <path class="df-brow l" d="M56 80 Q72 70 88 78"/>
+                <path class="df-brow r" d="M112 78 Q128 70 144 80"/>
+                <ellipse class="df-eye l" cx="72" cy="100" rx="11" ry="8"/>
+                <ellipse class="df-eye r" cx="128" cy="100" rx="11" ry="8"/>
+                <path class="df-nose" d="M100 108 L94 138 Q100 142 106 138"/>
+                <path class="df-mouth" d="M76 166 Q100 170 124 166"/>
+                <g class="df-dots">
+                  <circle cx="64" cy="166" r="3"/><circle cx="76" cy="160" r="3"/><circle cx="88" cy="158" r="3"/><circle cx="100" cy="157" r="3"/><circle cx="112" cy="158" r="3"/><circle cx="124" cy="160" r="3"/><circle cx="136" cy="166" r="3"/>
+                </g>
+              </svg>
+              <div class="demo-side">
+                <p class="demo-label">Your switch</p>
+                <div class="demo-switch"><svg class="ico"><use href="#a-smile"/></svg>Smile</div>
+                <div class="demo-meter"><span id="demoMeter"></span></div>
+                <p class="demo-caption" id="demoCaption">Waiting for the highlight…</p>
+              </div>
+            </div>
+            <div class="demo-board" id="demoBoard">
+              <div class="demo-key">Yes</div><div class="demo-key">No</div><div class="demo-key">Thank you</div><div class="demo-key">Water</div>
+            </div>
+            <div class="demo-say" id="demoSay"><svg class="ico"><use href="#i-speaker"/></svg><span>“Thank you”</span></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <p class="eyebrow">How it works</p>
+          <div class="steps3">
+            <div class="step"><span class="num">1</span><h3>Find your switch</h3><p>A short game lights a lantern and asks for each face action five times, while you also rest and talk. Every action gets a score.</p></div>
+            <div class="step"><span class="num">2</span><h3>Pick by waiting</h3><p>A bright highlight steps through the choices at a speed set from your own reaction time. Do your action when it reaches what you want.</p></div>
+            <div class="step"><span class="num">3</span><h3>Talk and play</h3><p>Say phrases out loud, spell anything, play Connect Four. Everything, including Rest, can be reached with the one switch.</p></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <p class="eyebrow">Four face actions, measured, not guessed</p>
+          <h2 class="section-title">Bodies differ. The game finds what works for yours.</h2>
+          <div class="actions4">
+            <div class="act"><svg class="act-ico"><use href="#a-blink"/></svg><h3>Long blink</h3><p>Eyes closed longer than a natural blink.</p><div class="act-score"><span class="bar"><i style="width:80%"></i></span>4 of 5 · fired by itself once</div></div>
+            <div class="act"><svg class="act-ico"><use href="#a-brow"/></svg><h3>Eyebrow raise</h3><p>Brows lift away from the eye corners.</p><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · never by itself</div></div>
+            <div class="act"><svg class="act-ico"><use href="#a-mouth"/></svg><h3>Open mouth</h3><p>Mouth held open, longer than speech.</p><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · once while talking</div></div>
+            <div class="act best"><svg class="act-ico"><use href="#a-smile"/></svg><h3>Smile <span class="tag">Chosen</span></h3><p>The SDK's smile (happy) score.</p><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · never by itself · 0.57 s</div></div>
+          </div>
+          <p class="small muted">Scores from a real session (the recorded one you can watch). Yours will be different, and that is the point.</p>
+        </div>
+
+        <div class="section two-col">
+          <div class="info-card">
+            <p class="eyebrow">Who it's for</p>
+            <h3>Anyone who can't use their hands, or can't right now</h3>
+            <p>Built first for people with motor disabilities: after a stroke, with ALS, cerebral palsy or a spinal injury, for whom switch access is everyday life. It also helps anyone whose hands are busy or out of action: a broken wrist, RSI, cooking, eating, holding a child.</p>
+          </div>
+          <div class="info-card">
+            <p class="eyebrow">Private by design</p>
+            <ul class="ticks">
+              <li><svg class="ico"><use href="#i-check"/></svg><span><b>No video is saved or uploaded.</b> The camera picture is shown only to you.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>Only numbers from the "Find your switch" game are kept, on this computer. Delete them any time.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>No accounts, no analytics. SDK telemetry is off. Speech uses your computer's own voices.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>Bring your own free Presage key for live use; it's stored encrypted, in Settings.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="foot">
+          <span><svg class="logo sm"><use href="#i-logo"/></svg>One Switch · built with the Presage SmartSpectra SDK</span>
+          <span>An everyday accessibility tool, not a medical device. It makes no diagnosis.</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Consent: before the camera turns on -->
+    <section class="screen" id="s-consent" hidden>
+      <div class="wrap narrow">
+        <button class="back" id="btnConsentBack" title="Back"><svg class="ico"><use href="#i-back"/></svg></button>
+        <p class="eyebrow">Step 1 of 3 · Camera</p>
+        <h1>Before the camera turns on</h1>
+        <div class="consent-grid">
+          <div class="card">
+            <ul class="ticks">
+              <li><svg class="ico"><use href="#i-camera"/></svg><span>The <b>Presage SmartSpectra SDK</b> reads face points, blinks, talking and expressions from your camera, on this computer.</span></li>
+              <li><svg class="ico"><use href="#i-lock"/></svg><span><b>No video is saved or uploaded.</b> The live picture is shown only to you.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>Only numbers from the "Find your switch" game are saved, on this computer. You can delete them in Settings. SDK telemetry is off.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>When the camera starts, the SDK contacts Presage to check your key and credits. <b>Turn camera off</b> is always in the top bar.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <label class="field">Camera
+              <select id="cameraSelect"></select>
+            </label>
+            <div class="key-status" id="keyBox">
+              <svg class="ico"><use href="#i-key"/></svg>
+              <span id="keyNote">Checking for your Presage key…</span>
+              <button class="link" id="btnKeySettings">Add key</button>
+            </div>
+            <label class="check"><input type="checkbox" id="consentTick"> I agree to turn on the camera while I use One Switch.</label>
+            <button class="primary big wide" id="btnStart" disabled>Turn on camera <svg class="ico"><use href="#i-arrow"/></svg></button>
           </div>
         </div>
       </div>
-      <p class="fine">One Switch is an everyday accessibility tool, not a medical device. It makes no diagnosis.</p>
     </section>
 
     <!-- Camera check -->
     <section class="screen" id="s-check" hidden>
-      <div class="check-layout">
-        <div class="cam-slot big" id="camSlotBig"></div>
-        <div class="check-side card">
-          <h2>Can the camera see you?</h2>
-          <p class="muted">Sit how you'll sit when you use it. Face the camera, with light on your face (a window or lamp <b>in front of</b> you, not behind).</p>
-          <ul class="checks">
-            <li id="ckFace"><span class="dot"></span><span class="ck-text">Looking for your face…</span></li>
-            <li id="ckLight"><span class="dot"></span><span class="ck-text">Light</span></li>
-            <li id="ckFps"><span class="dot"></span><span class="ck-text">Frame rate</span></li>
-          </ul>
-          <p class="hint" id="checkHint">Starting the camera (about 10 seconds)…</p>
-          <div class="btn-row">
-            <button class="primary" id="btnBeginCalib" disabled>Find my switch</button>
-            <button class="ghost" id="btnUseSaved" hidden>Use my saved switch</button>
+      <div class="wrap">
+        <div class="check-layout">
+          <div class="cam-slot big" id="camSlotBig"></div>
+          <div class="check-side card">
+            <p class="eyebrow">Step 2 of 3 · Camera check</p>
+            <h2>Can the camera see you?</h2>
+            <p class="muted">Sit how you'll sit when you use it. Face the camera, with light <b>in front of</b> you (a window or lamp), not behind.</p>
+            <ul class="checks">
+              <li id="ckFace"><span class="dot"></span><span class="ck-text">Looking for your face…</span></li>
+              <li id="ckLight"><span class="dot"></span><span class="ck-text">Light</span></li>
+              <li id="ckFps"><span class="dot"></span><span class="ck-text">Frame rate</span></li>
+            </ul>
+            <p class="hint" id="checkHint">Starting the camera (about 10 seconds)…</p>
+            <div class="btn-col">
+              <button class="primary big wide" id="btnBeginCalib" disabled>Find my switch <svg class="ico"><use href="#i-arrow"/></svg></button>
+              <button class="ghost wide" id="btnUseSaved" hidden>Use my saved switch</button>
+            </div>
           </div>
         </div>
       </div>
@@ -89,26 +203,28 @@
 
     <!-- Calibration game -->
     <section class="screen" id="s-calib" hidden>
-      <div class="calib-layout">
-        <div class="stage card">
-          <div class="stage-top">
-            <span class="phase-label" id="calibPhase">Relax</span>
-            <span class="countdown" id="calibCount"></span>
+      <div class="wrap">
+        <div class="calib-layout">
+          <div class="stage card">
+            <div class="stage-top">
+              <span class="phase-label" id="calibPhase">Relax</span>
+              <span class="countdown" id="calibCount"></span>
+            </div>
+            <div class="lantern-wrap">
+              <div class="lantern" id="lantern"><div class="flame"></div></div>
+            </div>
+            <p class="calib-instruction" id="calibInstruction">Look at the screen and blink normally.</p>
+            <p class="calib-sub" id="calibSub"></p>
+            <div class="live-meter"><span id="calibMeter"></span><i class="meter-mark"></i></div>
+            <p class="read-aloud" id="readAloud" hidden>“Good morning! Today I'd like a cup of tea, and then maybe a walk outside if the weather is nice. Later I want to call my friend and hear about their week.”</p>
           </div>
-          <div class="lantern-wrap">
-            <div class="lantern" id="lantern"><div class="flame"></div></div>
-          </div>
-          <p class="calib-instruction" id="calibInstruction">Look at the screen and blink normally.</p>
-          <p class="calib-sub" id="calibSub"></p>
-          <div class="live-meter"><span id="calibMeter"></span><i class="meter-mark"></i></div>
-          <p class="read-aloud" id="readAloud" hidden>“Good morning! Today I'd like a cup of tea, and then maybe a walk outside if the weather is nice. Later I want to call my friend and hear about their week.”</p>
-        </div>
-        <div class="calib-side">
-          <div class="cam-slot" id="camSlotSide"></div>
-          <div class="card tally">
-            <h3>Fireflies caught</h3>
-            <div id="tallyRows"></div>
-            <p class="muted small">The lantern lights 5 times for each action. Do the action when it lights.</p>
+          <div class="calib-side">
+            <div class="cam-slot" id="camSlotSide"></div>
+            <div class="card tally">
+              <h3>Fireflies caught</h3>
+              <div id="tallyRows"></div>
+              <p class="muted small">The lantern lights 5 times for each action. Do the action once when it lights, then relax.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -116,95 +232,105 @@
 
     <!-- Results -->
     <section class="screen" id="s-results" hidden>
-      <div class="results-wrap">
-        <p class="eyebrow">Find your switch: results</p>
-        <h1 id="resultTitle">Your most reliable switch</h1>
-        <p class="lead" id="resultLead"></p>
-        <table class="results">
-          <thead>
-            <tr><th>Action</th><th>Worked when asked</th><th>Fired by itself</th><th>Reaction</th><th></th></tr>
-          </thead>
-          <tbody id="resultRows"></tbody>
-        </table>
-        <p class="muted" id="resultExplain">“Fired by itself” counts presses we saw when you were not asked: while resting, talking, or doing the other actions. Fewer is better: those would be wrong choices.</p>
-        <div class="btn-row">
-          <button class="primary" id="btnUseSwitch">Start using it</button>
-          <button class="ghost" id="btnRecalib">Play the test again</button>
+      <div class="wrap">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Step 3 of 3 · Your results</p>
+            <h1 id="resultTitle">Your most reliable switch</h1>
+            <p class="lead" id="resultLead"></p>
+          </div>
+          <div class="btn-col results-cta">
+            <button class="primary big wide" id="btnUseSwitch">Start using it <svg class="ico"><use href="#i-arrow"/></svg></button>
+            <button class="ghost wide" id="btnRecalib">Play the test again</button>
+          </div>
         </div>
+        <div class="result-cards" id="resultRows"></div>
+        <p class="muted small" id="resultExplain">“Fired by itself” counts presses when you were not asked: while resting, talking, or doing the other actions. Those would be wrong choices, so fewer is better. Tap “Use this” to pick a different action.</p>
       </div>
     </section>
 
     <!-- Home (scannable) -->
-    <section class="screen" id="s-home" hidden>
-      <div class="scan-head">
-        <h1>What would you like to do?</h1>
-        <p class="muted" id="homeHint">Wait for the highlight, then do your action.</p>
+    <section class="screen scan-screen" id="s-home" hidden>
+      <div class="wrap">
+        <div class="scan-head">
+          <h1>What would you like to do?</h1>
+          <p class="muted" id="homeHint">Wait for the highlight, then do your action.</p>
+        </div>
+        <div class="tiles" id="homeTiles"></div>
       </div>
-      <div class="tiles" id="homeTiles"></div>
     </section>
 
     <!-- Talk (scannable) -->
-    <section class="screen" id="s-talk" hidden>
-      <div class="message-bar"><span id="message"></span><span class="caret"></span></div>
-      <div class="board" id="talkBoard"></div>
+    <section class="screen scan-screen" id="s-talk" hidden>
+      <div class="wrap">
+        <div class="message-bar"><svg class="ico"><use href="#i-speaker"/></svg><span id="message"></span><span class="caret"></span></div>
+        <div class="board" id="talkBoard"></div>
+      </div>
     </section>
 
     <!-- Connect Four (scannable) -->
-    <section class="screen" id="s-game" hidden>
-      <div class="game-layout">
-        <div class="game-main">
-          <div class="drop-row" id="dropRow"></div>
-          <div class="c4" id="c4"></div>
-        </div>
-        <div class="game-side card">
-          <h2 id="gameStatus">Your turn</h2>
-          <p class="muted" id="gameHint">The highlight walks across the columns. Do your action to drop your yellow disc.</p>
-          <div class="score"><span class="disc you"></span>You <b id="scoreYou">0</b> <span class="disc cpu"></span>Computer <b id="scoreCpu">0</b></div>
-          <div class="tiles small" id="gameTiles"></div>
+    <section class="screen scan-screen" id="s-game" hidden>
+      <div class="wrap">
+        <div class="game-layout">
+          <div class="game-main">
+            <div class="drop-row" id="dropRow"></div>
+            <div class="c4" id="c4"></div>
+          </div>
+          <div class="game-side card">
+            <p class="eyebrow">Connect Four</p>
+            <h2 id="gameStatus">Your turn</h2>
+            <p class="muted" id="gameHint">The highlight walks across the columns. Do your action to drop your yellow disc.</p>
+            <div class="score"><span class="disc you"></span>You <b id="scoreYou">0</b><span class="disc cpu"></span>Computer <b id="scoreCpu">0</b></div>
+            <div class="tiles small" id="gameTiles"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Settings (for the person or a helper; mouse/keyboard) -->
     <section class="screen" id="s-settings" hidden>
-      <div class="settings">
+      <div class="wrap">
+        <button class="back" id="btnSettingsBackTop" title="Back"><svg class="ico"><use href="#i-back"/></svg></button>
         <h1>Settings</h1>
-        <div class="card">
-          <h2>Your switch</h2>
-          <label class="field">Action
-            <select id="setAction"></select>
-          </label>
-          <label class="field">Scan speed: <b id="setSpeedLabel"></b> per step
-            <input type="range" id="setSpeed" min="800" max="3000" step="100">
-          </label>
-          <label class="check"><input type="checkbox" id="setSound"> Sounds (a soft tick on each step)</label>
-          <label class="check"><input type="checkbox" id="setSpace"> The spacebar also works as the switch</label>
-          <p class="muted small" id="setProfileNote"></p>
-        </div>
-        <div class="card">
-          <h2>Presage API key</h2>
-          <p class="muted" id="setKeyStatus"></p>
-          <div class="key-row">
-            <input type="password" id="setKeyInput" placeholder="Paste your key" autocomplete="off">
-            <button class="ghost" id="btnSaveKey">Save key</button>
-            <button class="ghost" id="btnRemoveKey">Remove key</button>
+        <div class="settings">
+          <div class="card">
+            <h2>Your switch</h2>
+            <label class="field">Action
+              <select id="setAction"></select>
+            </label>
+            <label class="field"><span>Scan speed: <b id="setSpeedLabel"></b> per step</span>
+              <input type="range" id="setSpeed" min="800" max="3000" step="100">
+            </label>
+            <label class="check"><input type="checkbox" id="setSound"> Sounds (a soft tick on each step)</label>
+            <label class="check"><input type="checkbox" id="setSpace"> The spacebar also works as the switch</label>
+            <p class="muted small" id="setProfileNote"></p>
           </div>
-        </div>
-        <div class="card">
-          <h2>Privacy and your data</h2>
-          <ul class="consent-list">
-            <li>No video is ever saved or uploaded. Telemetry is off.</li>
-            <li>Saved on this computer: your switch settings, and the numbers (face points, blink/talking flags, expression scores) from each “Find your switch” game, so the results can be checked and replayed.</li>
-            <li>When the camera is on, the SDK contacts Presage to check the key and credits. Nothing else leaves this computer. Speech uses your computer's own voices.</li>
-          </ul>
-          <p class="muted small" id="setDataDir"></p>
-          <div class="btn-row">
-            <button class="ghost" id="btnOpenData">Open data folder</button>
-            <button class="danger" id="btnDeleteAll">Delete all my data</button>
+          <div class="card">
+            <h2>Presage API key</h2>
+            <p class="muted">Live camera use needs your own free key from <b>physiology.presagetech.com</b>. It is stored encrypted on this computer. Without one, you can still watch the recorded session or use the spacebar.</p>
+            <p class="key-state" id="setKeyStatus"></p>
+            <div class="key-row">
+              <input type="password" id="setKeyInput" placeholder="Paste your key" autocomplete="off">
+              <button class="primary" id="btnSaveKey">Save key</button>
+            </div>
+            <button class="link" id="btnRemoveKey">Remove the saved key</button>
+          </div>
+          <div class="card span2">
+            <h2>Privacy and your data</h2>
+            <ul class="ticks">
+              <li><svg class="ico"><use href="#i-lock"/></svg><span>No video is ever saved or uploaded. Telemetry is off.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>Saved on this computer: your switch settings, and the numbers (face points, blink and talking flags, expression scores) from each “Find your switch” game, so the results can be checked and replayed.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>When the camera is on, the SDK contacts Presage to check the key and credits. Nothing else leaves this computer. Speech uses your computer's own voices.</span></li>
+            </ul>
+            <p class="muted small" id="setDataDir"></p>
+            <div class="btn-row">
+              <button class="ghost" id="btnOpenData">Open data folder</button>
+              <button class="danger" id="btnDeleteAll">Delete all my data</button>
+            </div>
           </div>
         </div>
         <div class="btn-row">
-          <button class="primary" id="btnSettingsBack">Back</button>
+          <button class="primary" id="btnSettingsBack">Done</button>
         </div>
       </div>
     </section>

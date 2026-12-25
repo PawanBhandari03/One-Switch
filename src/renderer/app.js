@@ -84,7 +84,7 @@ let previewImage = null;
 function placeCam() {
   const slot = state.screen === 'check' ? $('camSlotBig') : state.screen === 'calib' ? $('camSlotSide') : null;
   const on = state.mode === 'live' || state.mode === 'replay';
-  camEl.classList.toggle('on', on && !['welcome', 'settings', 'results'].includes(state.screen));
+  camEl.classList.toggle('on', on && !['welcome', 'consent', 'settings', 'results'].includes(state.screen));
   if (slot) {
     slot.appendChild(camEl);
     camEl.classList.add('docked');
@@ -546,30 +546,33 @@ function fmtRate(r) {
   return r < 0.05 ? 'never' : `${r.toFixed(1)} / min`;
 }
 
+const ACTION_ICON = { 'long-blink': 'a-blink', 'brow-raise': 'a-brow', 'mouth-open': 'a-mouth', smile: 'a-smile' };
+
 let chosenAction = null;
 function renderResults(res) {
   chosenAction = res.best ? res.best.action : null;
-  const rows = res.results.map((r) => {
-    if (!r.ok) return `<tr><td>${ACTIONS[r.action].label}</td><td colspan="3" class="muted">Not enough data</td><td></td></tr>`;
+  const cards = res.results.map((r) => {
+    const head = `<div class="rcard-head"><svg class="act-ico"><use href="#${ACTION_ICON[r.action]}"/></svg><h3>${ACTIONS[r.action].label}</h3></div>`;
+    if (!r.ok) return `<div class="rcard" data-action="${r.action}">${head}<p class="muted">Not enough data for this one.</p></div>`;
     const pct = Math.round((r.hits / r.prompts) * 100);
     const cls = (v, good, warn) => (v >= good ? 'good-t' : v >= warn ? 'warn-t' : 'bad-t');
     const fcls = r.falsePerMin < 0.3 ? 'good-t' : r.falsePerMin < 1 ? 'warn-t' : 'bad-t';
     const best = res.best && res.best.action === r.action;
     const where = Object.entries(r.falseDuring || {}).map(([k, v]) => `${v} ${k.split(':')[0] === 'practice' ? `during ${ACTIONS[k.split(':')[1]].label.toLowerCase()}` : `while ${k === 'talk' ? 'talking' : k === 'rest' ? 'resting' : k.split(':')[0]}`}`).join(', ');
-    return `<tr class="${best ? 'best' : ''}" data-action="${r.action}">
-      <td>${ACTIONS[r.action].label}${best ? '<span class="tag">Most reliable</span>' : ''}</td>
-      <td><span class="bar"><i style="width:${pct}%"></i></span><span class="${cls(pct, 80, 60)}">${r.hits} of ${r.prompts}</span></td>
-      <td><span class="${fcls}">${fmtRate(r.falsePerMin)}</span>${where ? `<div class="muted small">${where}</div>` : ''}</td>
-      <td>${r.reactionMs != null ? `${(r.reactionMs / 1000).toFixed(2)} s` : '-'}</td>
-      <td><button class="ghost choose" data-action="${r.action}">${best ? 'Chosen' : 'Use this'}</button></td>
-    </tr>`;
+    return `<div class="rcard ${best ? 'best' : ''}" data-action="${r.action}">
+      ${head}
+      <div class="rstat"><span class="k">Worked when asked</span><span class="v ${cls(pct, 80, 60)}">${r.hits} of ${r.prompts}</span><span class="bar"><i style="width:${pct}%"></i></span></div>
+      <div class="rstat"><span class="k">Fired by itself</span><span class="v ${fcls}">${fmtRate(r.falsePerMin)}</span><span class="s">${where || 'not once'}</span></div>
+      <div class="rstat"><span class="k">Reaction</span><span class="v">${r.reactionMs != null ? `${(r.reactionMs / 1000).toFixed(2)} s` : '-'}</span></div>
+      <button class="ghost choose" data-action="${r.action}">${best ? 'Your switch' : 'Use this'}</button>
+    </div>`;
   });
-  $('resultRows').innerHTML = rows.join('');
+  $('resultRows').innerHTML = cards.join('');
   for (const b of document.querySelectorAll('button.choose')) {
     b.onclick = () => {
       chosenAction = b.dataset.action;
-      for (const tr of document.querySelectorAll('#resultRows tr')) tr.classList.toggle('best', tr.dataset.action === chosenAction);
-      for (const bb of document.querySelectorAll('button.choose')) bb.textContent = bb.dataset.action === chosenAction ? 'Chosen' : 'Use this';
+      for (const c of document.querySelectorAll('#resultRows .rcard')) c.classList.toggle('best', c.dataset.action === chosenAction);
+      for (const bb of document.querySelectorAll('button.choose')) bb.textContent = bb.dataset.action === chosenAction ? 'Your switch' : 'Use this';
       updateResultLead();
     };
   }
@@ -734,6 +737,7 @@ setInterval(updateChips, 300);
 function updateChips() {
   const live = state.mode === 'live' || state.mode === 'replay';
   $('camChip').hidden = !live;
+  $('camChip').classList.toggle('replay', state.mode === 'replay');
   $('camChipText').textContent = state.mode === 'replay' ? 'Recorded session' : 'Camera on · nothing saved as video';
   $('btnStopCam').hidden = !live && state.mode !== 'space';
   $('btnStopCam').textContent = state.mode === 'live' ? 'Turn camera off' : 'Exit';
@@ -751,17 +755,17 @@ function openHome() {
   show('home');
   armDetector();
   const items = [
-    { id: 'talk', icon: '💬', label: 'Talk', sub: 'Say phrases out loud, or spell anything', run: openTalk },
-    { id: 'game', icon: '🟡', label: 'Connect Four', sub: 'Play against the computer', run: openGame },
-    { id: 'rest', icon: '🌙', label: 'Rest', sub: 'Stop the highlight until you do your action', run: startRest },
-    { id: 'recal', icon: '🎯', label: 'Find my switch again', sub: 'The 2½-minute test', run: () => askRecalibrate(items[3]) },
+    { id: 'talk', icon: 'i-talk', label: 'Talk', sub: 'Say phrases out loud, or spell anything', run: openTalk },
+    { id: 'game', icon: 'i-game', label: 'Connect Four', sub: 'Play against the computer', run: openGame },
+    { id: 'rest', icon: 'i-moon', label: 'Rest', sub: 'Stop the highlight until you do your action', run: startRest },
+    { id: 'recal', icon: 'i-target', label: 'Find my switch again', sub: 'The 2½-minute test', run: () => askRecalibrate(items[3]) },
   ];
   const wrap = $('homeTiles');
   wrap.innerHTML = '';
   for (const it of items) {
     const el = document.createElement('div');
     el.className = 'tile';
-    el.innerHTML = `<span class="icon">${it.icon}</span><span>${it.label}</span><span class="sub">${it.sub}</span>`;
+    el.innerHTML = `<svg class="t-ico"><use href="#${it.icon}"/></svg><span>${it.label}</span><span class="sub">${it.sub}</span>`;
     el.onclick = () => it.run();
     wrap.appendChild(el);
     it.el = el;
@@ -837,7 +841,8 @@ function openTalk() {
     for (const it of items) {
       const el = document.createElement('div');
       el.className = `key ${it.cls || ''}`;
-      el.textContent = it.label;
+      if (it.icon) el.innerHTML = `<svg class="ico"><use href="#${it.icon}"/></svg><span>${it.label}</span>`;
+      else el.textContent = it.label;
       el.onclick = () => it.run();
       rowEl.appendChild(el);
       it.el = el;
@@ -852,9 +857,9 @@ function openTalk() {
   addRow([
     { label: 'Space', cls: 'action', run: () => setMessage(message + ' ') },
     { label: 'Delete', cls: 'action', run: () => setMessage(message.slice(0, -1)) },
-    { label: '🔊 Speak', cls: 'action', run: () => speak(message) },
+    { label: 'Speak', icon: 'i-speaker', cls: 'action', run: () => speak(message) },
     { label: 'Clear', cls: 'action', run: () => setMessage('') },
-    { label: '⌂ Home', cls: 'action', run: openHome },
+    { label: 'Home', icon: 'i-home', cls: 'action', run: openHome },
   ]);
   setMessage(message);
   setScanLayout(rows);
@@ -906,13 +911,13 @@ function gameLayout() {
   const tiles = $('gameTiles');
   tiles.innerHTML = '';
   const extra = [
-    { label: game.over ? 'Play again' : 'New game', run: newGame },
-    { label: '⌂ Home', run: openHome },
+    { label: game.over ? 'Play again' : 'New game', icon: 'i-play', run: newGame },
+    { label: 'Home', icon: 'i-home', run: openHome },
   ];
   for (const it of extra) {
     const el = document.createElement('div');
     el.className = 'tile';
-    el.textContent = it.label;
+    el.innerHTML = it.icon ? `<svg class="t-ico"><use href="#${it.icon}"/></svg><span>${it.label}</span>` : `<span>${it.label}</span>`;
     el.onclick = () => it.run();
     tiles.appendChild(el);
     it.el = el;
@@ -936,7 +941,7 @@ function endIfOver() {
   if (w) {
     game.over = true;
     game.win = w;
-    if (w.player === 1) { game.you += 1; $('gameStatus').textContent = 'You win! 🎉'; speak('You win!'); }
+    if (w.player === 1) { game.you += 1; $('gameStatus').textContent = 'You win!'; speak('You win!'); }
     else { game.cpu += 1; $('gameStatus').textContent = 'The computer wins'; }
   } else if (C4.isFull(game.board)) {
     game.over = true;
@@ -1045,6 +1050,7 @@ $('btnDeleteAll').onclick = async () => {
   toast('Deleted: your switch settings and every saved test.');
   openSettings();
 };
+$('btnSettingsBackTop').onclick = () => $('btnSettingsBack').onclick();
 $('btnSettingsBack').onclick = () => {
   const back = state.prevScreen || 'welcome';
   if (back === 'home') openHome();
@@ -1060,7 +1066,9 @@ async function refreshWelcome() {
   const prev = sel.value;
   sel.innerHTML = info.cameras.map((c) => `<option value="${c.id}">${c.name || c.id}</option>`).join('') || '<option value="">No camera found</option>';
   if (prev && info.cameras.some((c) => c.id === prev)) sel.value = prev;
-  $('keyNote').textContent = info.hasKey ? '' : 'No Presage API key yet: add your free key in Settings to use the camera.';
+  $('keyNote').textContent = info.hasKey ? 'Presage key ready' : 'Live use needs your own free Presage key.';
+  $('keyBox').className = `key-status ${info.hasKey ? 'ok' : 'missing'}`;
+  $('btnKeySettings').textContent = info.hasKey ? 'Change' : 'Add key in Settings';
   $('btnStart').disabled = !($('consentTick').checked && info.hasKey && info.cameras.length);
   state.hasKey = info.hasKey;
   state.useLog = info.useLog;
@@ -1077,6 +1085,10 @@ async function refreshWelcome() {
 
 $('consentTick').onchange = refreshWelcome;
 $('btnStart').onclick = startCamera;
+$('btnFind').onclick = () => { show('consent'); refreshWelcome(); };
+$('btnConsentBack').onclick = () => show('welcome');
+$('btnKeySettings').onclick = openSettings;
+$('btnBrand').onclick = () => { if (state.mode === 'none') show('welcome'); };
 $('btnSample').onclick = startSample;
 $('btnSpace').onclick = () => { state.mode = 'space'; openHome(); };
 $('btnStopCam').onclick = stopCamera;
@@ -1094,6 +1106,45 @@ $('btnUseSwitch').onclick = async () => {
   }
 };
 $('btnRecalib').onclick = () => (state.mode === 'live' ? startCalibration() : startSample());
+
+// ---------------------------------------------------------------- landing demo (pure animation, no camera)
+// The highlight steps across four phrases; on "Thank you" the face smiles, the switch fills and the
+// phrase is "spoken". Shows the whole idea in a few seconds.
+(function heroDemo() {
+  const demo = $('heroDemo');
+  const keys = [...document.querySelectorAll('#demoBoard .demo-key')];
+  const meter = $('demoMeter');
+  const caption = $('demoCaption');
+  const say = $('demoSay');
+  const TARGET = 2;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (i, { smile = false, level = 0, picked = false, text = '' } = {}) => {
+    keys.forEach((k, j) => { k.classList.toggle('on', j === i); k.classList.toggle('picked', picked && j === i); });
+    demo.classList.toggle('smiling', smile);
+    meter.style.width = `${level * 100}%`;
+    say.classList.toggle('show', picked);
+    caption.textContent = text;
+  };
+  if (reduced) { set(TARGET, { smile: true, level: 1, picked: true, text: 'Smile held: "Thank you" is spoken.' }); return; }
+  let step = 0;
+  const frames = [
+    () => set(0, { text: 'The highlight steps through the choices…' }),
+    () => set(1, { text: 'The highlight steps through the choices…' }),
+    () => set(2, { text: 'There it is. Smile…' }),
+    () => set(2, { smile: true, level: 0.55, text: 'Smile…' }),
+    () => set(2, { smile: true, level: 1, picked: true, text: 'Picked! "Thank you" is spoken out loud.' }),
+    () => set(2, { picked: true, text: 'Picked! "Thank you" is spoken out loud.' }),
+    () => set(-1, { text: 'Waiting for the highlight…' }),
+  ];
+  const durations = [1100, 1100, 650, 450, 1300, 1100, 700];
+  const tick = () => {
+    if (state.screen === 'welcome') frames[step]();
+    const d = durations[step];
+    step = (step + 1) % frames.length;
+    setTimeout(tick, d);
+  };
+  tick();
+}());
 
 (async function init() {
   const saved = await api.profile.get();
