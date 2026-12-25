@@ -754,7 +754,7 @@ function openHome() {
     { id: 'talk', icon: '💬', label: 'Talk', sub: 'Say phrases out loud, or spell anything', run: openTalk },
     { id: 'game', icon: '🟡', label: 'Connect Four', sub: 'Play against the computer', run: openGame },
     { id: 'rest', icon: '🌙', label: 'Rest', sub: 'Stop the highlight until you do your action', run: startRest },
-    { id: 'recal', icon: '🎯', label: 'Find my switch again', sub: 'The 2½-minute test', run: () => (state.mode === 'live' ? startCalibration() : toast('Turn on the camera to run the test.')) },
+    { id: 'recal', icon: '🎯', label: 'Find my switch again', sub: 'The 2½-minute test', run: () => askRecalibrate(items[3]) },
   ];
   const wrap = $('homeTiles');
   wrap.innerHTML = '';
@@ -767,8 +767,37 @@ function openHome() {
     it.el = el;
   }
   resting = false;
-  $('homeHint').textContent = state.mode === 'live' ? 'Wait for the highlight, then do your action.' : 'Wait for the highlight, then press the spacebar.';
+  recalAsked = 0;
+  $('homeHint').textContent = state.mode === 'live'
+    ? 'Wait for the highlight, then do your action. Chatting with someone? Pick Rest first, so a smile in conversation picks nothing.'
+    : 'Wait for the highlight, then press the spacebar.';
   setScanLayout([items], { linear: true });
+}
+
+// The test takes 2½ minutes, so one stray action (a smile while chatting) must not start it.
+// The first pick only asks; a second pick of the same tile within 12 s starts it.
+const RECAL_CONFIRM_MS = 12000;
+var recalAsked = 0;
+var recalTimer = null;
+function askRecalibrate(it) {
+  if (state.mode !== 'live') { toast('Turn on the camera to run the test.'); return; }
+  const now = performance.now();
+  if (recalAsked && now - recalAsked < RECAL_CONFIRM_MS) {
+    recalAsked = 0;
+    clearTimeout(recalTimer);
+    startCalibration();
+    return;
+  }
+  recalAsked = now;
+  it.el.querySelector('span:nth-child(2)').textContent = 'Start the test?';
+  it.el.querySelector('.sub').textContent = 'Pick this again to start. Otherwise nothing happens.';
+  clearTimeout(recalTimer);
+  recalTimer = setTimeout(() => {
+    recalAsked = 0;
+    if (!it.el.isConnected) return;
+    it.el.querySelector('span:nth-child(2)').textContent = 'Find my switch again';
+    it.el.querySelector('.sub').textContent = 'The 2½-minute test';
+  }, RECAL_CONFIRM_MS);
 }
 
 function startRest() {
