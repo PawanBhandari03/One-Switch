@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Switch: your webcam becomes an accessibility switch</title>
+  <meta name="description" content="One Switch finds the one face action you can do reliably, measures it, and turns your webcam into an accessibility switch. Built with the Presage SmartSpectra SDK.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { --bg: #0e1116; --panel: #161b23; --line: #2b3442; --text: #f2f4f7; --muted: #9aa6b8; --scan: #ffd400; --good: #3ddc97; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.55 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif; }
+    a { color: var(--scan); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; align-items: center; gap: 12px; padding: 22px 0; font-weight: 700; font-size: 22px; }
+    header img { width: 36px; height: 36px; }
+    .hero { padding: 40px 0 30px; }
+    .eyebrow { color: var(--scan); text-transform: uppercase; letter-spacing: 1.4px; font-size: 14px; font-weight: 700; }
+    h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.08; margin: 10px 0 18px; }
+    .lead { font-size: 21px; color: #d9dee6; max-width: 760px; }
+    .cta { display: flex; gap: 14px; flex-wrap: wrap; margin: 28px 0 8px; }
+    .btn { display: inline-block; padding: 15px 26px; border-radius: 14px; font-weight: 700; text-decoration: none; border: 2px solid var(--scan); }
+    .btn.primary { background: var(--scan); color: #111; }
+    .btn.ghost { color: var(--scan); }
+    .small { color: var(--muted); font-size: 15px; }
+    .video { aspect-ratio: 16 / 9; width: 100%; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); margin: 30px 0; display: grid; place-items: center; color: var(--muted); overflow: hidden; }
+    .video iframe { width: 100%; height: 100%; border: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 30px 0; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 21px; }
+    .num { color: var(--scan); font-weight: 700; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 17px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 400; font-size: 15px; }
+    .good { color: var(--good); }
+    h2 { font-size: 30px; margin: 50px 0 10px; }
+    ul { padding-left: 20px; }
+    footer { color: var(--muted); font-size: 15px; padding: 50px 0 40px; border-top: 1px solid var(--line); margin-top: 60px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><img src="icon.png" alt="">One Switch</header>
+
+    <section class="hero">
+      <div class="eyebrow">Hands-free · voice-free · one small face action</div>
+      <h1>Your webcam becomes an accessibility switch.</h1>
+      <p class="lead">People who can't use a keyboard, mouse or touch screen often use a <b>switch</b>: one button and a highlight that steps through the choices. One Switch makes that button out of the face action <b>your</b> body does most reliably, found and <b>measured</b> in a 2½-minute game.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/PawanBhandari03/one-switch/releases/latest">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/PawanBhandari03/one-switch">Source code</a>
+      </div>
+      <p class="small">Free and open source (MIT). No camera? The app includes a recorded session and a spacebar mode.</p>
+    </section>
+
+    <div class="video" id="video">Demo video coming soon</div>
+
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Find your switch</h3>A lantern lights five times for each of four actions: long blink, eyebrow raise, open mouth, smile. Each gets a scorecard: worked when asked, fired by itself, reaction time.</div>
+      <div class="card"><div class="num">2</div><h3>Pick by waiting</h3>The most reliable action becomes your switch, and the highlight moves at a speed set from your own reaction time.</div>
+      <div class="card"><div class="num">3</div><h3>Talk and play</h3>Speak phrases out loud, spell anything, play Connect Four, or rest until you want the highlight back.</div>
+    </div>
+
+    <h2>Measured, not guessed</h2>
+    <p>A switch that presses by itself picks the wrong letter. So every action is scored on a real session, including 20 seconds of reading aloud. From the developer's own session:</p>
+    <table>
+      <tr><th>Action</th><th>Worked when asked</th><th>Fired by itself</th><th>Reaction</th></tr>
+      <tr><td><b>Smile</b> (chosen)</td><td class="good">5 / 5</td><td class="good">never</td><td>0.57 s</td></tr>
+      <tr><td>Eyebrow raise</td><td class="good">5 / 5</td><td class="good">never</td><td>0.80 s</td></tr>
+      <tr><td>Open mouth</td><td class="good">5 / 5</td><td>once, reading aloud</td><td>0.77 s</td></tr>
+      <tr><td>Long blink</td><td>4 / 5</td><td>once, resting</td><td>0.59 s</td></tr>
+    </table>
+    <p class="small">One person, one camera, scored on the same session that set the thresholds: these show the method, not population statistics. <a href="https://github.com/PawanBhandari03/one-switch/blob/main/docs/VALIDATION.md">Full validation notes</a>.</p>
+
+    <h2>Your camera, your data</h2>
+    <ul>
+      <li>The camera turns on only after you agree, and there is always a button to turn it off.</li>
+      <li>No video is ever saved or uploaded. Face points are read on your computer by the Presage SmartSpectra SDK, with telemetry off.</li>
+      <li>Only the numbers from your "Find your switch" games are kept, on your computer, until you delete them.</li>
+      <li>An everyday accessibility tool, not a medical device.</li>
+    </ul>
+
+    <footer>
+      Built with the <a href="https://smartspectra.presagetech.com/">Presage SmartSpectra SDK</a> for the DEV × Presage SmartSpectra SDK Challenge, Round Two. © 2026 Pawan Bhandari.
+    </footer>
+  </div>
+</body>
+</html>
