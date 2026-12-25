@@ -1,0 +1,91 @@
+# One Switch
+
+**Your webcam becomes an accessibility switch.**
+
+People who can't use a keyboard, mouse or touch screen often use a *switch*: one big button, and a highlight that steps through the choices on screen. Press when the highlight is on what you want. Switches are standard assistive technology, but they are extra hardware, and the right one depends on what your body can do reliably.
+
+One Switch makes the switch out of a face action, read through an ordinary webcam with the [Presage SmartSpectra SDK](https://smartspectra.presagetech.com/). A 2½-minute game, **Find your switch**, tests four actions (a long blink, an eyebrow raise, an open mouth, a smile) and **measures** each one: how often it works when asked, how often it fires by itself, and how fast you are. The most reliable one becomes your switch, and the scan speed is set from your own reaction time. Then you can:
+
+- **Talk**: say common phrases out loud, or spell anything on a scanning keyboard (spoken with your computer's own voices).
+- **Play Connect Four** against the computer, one switch press per move.
+- **Rest**: stop the highlight until you do your action again.
+
+Built for the DEV × Presage SmartSpectra SDK Challenge: Round Two.
+
+## How it uses SmartSpectra
+
+The SDK runs in Electron's main process with native camera capture at 30 frames per second, with telemetry off. One Switch requests four face metrics and nothing else (no pulse, breathing or HRV):
+
+| SmartSpectra metric | Used for |
+|---|---|
+| `FACE_LANDMARKS` (478 points, every frame) | eye openness, eyebrow height and mouth opening, each as a ratio of the face's own size so distance to the camera doesn't matter |
+| `EXPRESSIONS` (happy score) | the smile switch |
+| `TALKING`, `BLINKING` | talking is shown live in the top bar; both are recorded for the validation analysis |
+| validation status (`NoFaceFound`, `TooDark`, …) | the camera check, and **no face, no scanning**: the highlight pauses whenever the face is lost, so nothing can be chosen by accident |
+
+How a face action becomes a clean switch press (`src/core/switch.js`):
+
+- **Personal thresholds.** Each threshold sits between *your* resting range (from the first 20 s of the game) and *your* prompted actions, not a fixed number.
+- **Minimum hold.** Most natural blinks in my recordings lasted under 300 ms; the long-blink switch needs 350 ms (a rare slow blink can still pass, and the scorecard counts it). The mouth needs 400 ms, so most speech doesn't count.
+- **Hysteresis and a refractory period**, so a wobbling signal can't press twice.
+- **Onset-time selection.** A press remembers when the action *started*. The scanner chooses what was highlighted at that moment, not when the hold finished, so a slower action never lands on the next item.
+
+How "Find your switch" scores each action (`src/core/calibration.js`): after the game, the real detector is replayed over the **whole** session. A press inside an action's own prompt window is a hit. A press during rest, while talking, or while doing one of the other actions is a **false trigger**: the switch firing by itself. The ranking rewards hits, punishes false triggers and breaks ties by reaction time. See [docs/VALIDATION.md](docs/VALIDATION.md) for the measured results.
+
+## Try it
+
+### Without a camera or an API key
+1. Download and run the Windows build from the Releases page (or run from source, below).
+2. Click **Watch a recorded session**: a real "Find your switch" session (numbers only: face points and scores, no video) plays back through the same code as a live one, and ends with its results.
+3. Or click **Use the spacebar as the switch** to try scanning, Talk and Connect Four with the spacebar.
+
+### With your camera
+1. Get a free Presage API key at [physiology.presagetech.com](https://physiology.presagetech.com).
+2. Open **Settings**, paste the key and click **Save key** (it is stored encrypted with Windows' safeStorage).
+3. On the start screen, choose your camera, tick the consent box, click **Turn on camera**, and follow the camera check (face, light, frame rate).
+4. Click **Find my switch** and play the 2½-minute game. Each time the lantern lights, do the action once, then relax.
+5. On the results screen, click **Start using it**.
+
+**Best results:** light in front of your face (a window or lamp ahead of you, not behind), the camera at eye height, and a camera that gives 25–30 frames per second (the camera check shows it).
+
+### Run from source
+Requires Windows 10/11 and Node.js 20+.
+```
+npm install
+copy .env.example .env      (then paste your key after PRESAGE_API_KEY=)
+npm start
+```
+`npm test` runs the unit tests. `node scripts/analyze-recording.js` re-scores the latest recorded session exactly as the app does.
+
+## Consent and data handling
+
+- **Consent.** The camera stays off until you tick the consent box and click **Turn on camera**. While it is on, a **LIVE** badge and your camera view are visible, and **Turn camera off** is always in the top bar.
+- **Video.** One Switch never saves or uploads video. Frames are read by the SDK on this computer; a small, downscaled copy is shown only to you.
+- **What is stored.** On this computer only: your switch settings (`profile.json`), and the numbers from each "Find your switch" game (face points, blink and talking flags, expression scores, and the game's timing) in the `recordings` folder, so results can be checked and replayed. Nothing is stored while you use Talk or Connect Four, and messages you type are not saved.
+- **Sharing.** Nothing is shared. There are no accounts, no analytics and no AI services.
+- **Retention and deletion.** Data is kept until you delete it: **Settings → Delete all my data** removes the settings and every recording; **Open data folder** shows the files.
+- **SDK telemetry and network.** SDK telemetry is switched off. When the camera starts, the SDK contacts Presage to check the API key and credits and to authorize the requested measurements. Speech uses Windows' built-in voices.
+- **Not medical.** One Switch is an everyday accessibility tool. It makes no diagnosis and no health claims, and it is meant for a person choosing to use their own face as a switch, never for monitoring anyone.
+- **Honest limits.** Tested by me, on my own face (two sessions in [docs/VALIDATION.md](docs/VALIDATION.md)); it is not certified assistive technology. It needs reasonable light and a face that stays roughly in view. Glasses, facial hair, and conditions that affect facial movement can change which action works best, which is exactly why the game measures all four instead of assuming one.
+
+## Project layout
+
+```
+src/main/main.js          SDK (native camera), preview, recordings, profile, settings
+src/preload/preload.js    the bridge exposed to the window
+src/core/features.js      face landmarks -> eye / brow / mouth ratios
+src/core/switch.js        the switch detector (thresholds, hold, hysteresis, onset time)
+src/core/calibration.js   "Find your switch" scoring
+src/core/scanner.js       row-column and linear scanning
+src/core/connect4.js      Connect Four and the computer player
+src/core/sources.js       recorded-session playback
+src/renderer/             the screens
+scripts/                  build, start, timing spike, recording analysis
+tests/                    unit tests
+```
+
+The SDK plumbing (native capture in the main process, the preview, recording/replay) is adapted from my earlier SmartSpectra project, CrossRoads. Everything else is new.
+
+## License
+
+MIT. Built with the Presage SmartSpectra SDK, Electron, esbuild, and the Atkinson Hyperlegible typeface (SIL Open Font License), designed by the Braille Institute for readers with low vision.
