@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+  <title>One Switch</title>
+  <link rel="stylesheet" href="../../node_modules/@fontsource/atkinson-hyperlegible/400.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/atkinson-hyperlegible/700.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span>One Switch</div>
+    <div class="chips">
+      <div class="chip" id="camChip" hidden><span class="live-dot"></span><span id="camChipText">Camera on</span></div>
+      <div class="chip" id="faceChip" hidden><span id="faceChipText">Face</span></div>
+      <div class="chip switch-chip" id="switchChip" hidden>
+        <span id="switchChipText">Switch</span>
+        <span class="meter"><span id="switchMeter"></span></span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" id="btnStopCam" hidden>Turn camera off</button>
+      <button class="ghost" id="btnSettings">Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome -->
+    <section class="screen" id="s-welcome">
+      <div class="welcome">
+        <div class="welcome-text">
+          <p class="eyebrow">Hands-free · voice-free · one small face action</p>
+          <h1>Your webcam becomes<br>an accessibility switch.</h1>
+          <p class="lead">People who can't use a keyboard, mouse or touch screen often use a <b>switch</b>: one big button and a highlight that steps through the choices. One Switch makes that button out of the face action <b>your</b> body does most reliably, found and measured in a short game.</p>
+          <ol class="steps">
+            <li><b>Find your switch.</b> A 2½-minute game tests four face actions and measures each one: how often it works, how often it fires by itself, how fast you are.</li>
+            <li><b>Pick by waiting.</b> The highlight steps through the choices at your own speed. Do your action to choose.</li>
+            <li><b>Talk and play.</b> Speak phrases out loud, spell words, play Connect Four.</li>
+          </ol>
+        </div>
+        <div class="consent card">
+          <h2>Before the camera turns on</h2>
+          <ul class="consent-list">
+            <li>The <b>Presage SmartSpectra SDK</b> reads face points, blinks, talking and expressions from your camera, on this computer.</li>
+            <li><b>No video is saved or uploaded.</b> The live picture is only shown to you.</li>
+            <li>Only numbers from the "Find your switch" game are saved, on this computer, and you can delete them in Settings. SDK telemetry is off.</li>
+            <li>The camera is on only while you use One Switch, and there is always a <b>Turn camera off</b> button.</li>
+          </ul>
+          <label class="field">Camera
+            <select id="cameraSelect"></select>
+          </label>
+          <label class="check"><input type="checkbox" id="consentTick"> I agree to turn on the camera while I use One Switch.</label>
+          <div class="btn-row">
+            <button class="primary" id="btnStart" disabled>Turn on camera</button>
+          </div>
+          <p class="note" id="keyNote"></p>
+          <div class="alt">
+            <span>No camera?</span>
+            <button class="link" id="btnSample">Watch a recorded session</button>
+            <span>·</span>
+            <button class="link" id="btnSpace">Use the spacebar as the switch</button>
+          </div>
+        </div>
+      </div>
+      <p class="fine">One Switch is an everyday accessibility tool, not a medical device. It makes no diagnosis.</p>
+    </section>
+
+    <!-- Camera check -->
+    <section class="screen" id="s-check" hidden>
+      <div class="check-layout">
+        <div class="cam-slot big" id="camSlotBig"></div>
+        <div class="check-side card">
+          <h2>Can the camera see you?</h2>
+          <p class="muted">Sit how you'll sit when you use it. Face the camera, with light on your face (a window or lamp <b>in front of</b> you, not behind).</p>
+          <ul class="checks">
+            <li id="ckFace"><span class="dot"></span><span class="ck-text">Looking for your face…</span></li>
+            <li id="ckLight"><span class="dot"></span><span class="ck-text">Light</span></li>
+            <li id="ckFps"><span class="dot"></span><span class="ck-text">Frame rate</span></li>
+          </ul>
+          <p class="hint" id="checkHint">Starting the camera (about 10 seconds)…</p>
+          <div class="btn-row">
+            <button class="primary" id="btnBeginCalib" disabled>Find my switch</button>
+            <button class="ghost" id="btnUseSaved" hidden>Use my saved switch</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calibration game -->
+    <section class="screen" id="s-calib" hidden>
+      <div class="calib-layout">
+        <div class="stage card">
+          <div class="stage-top">
+            <span class="phase-label" id="calibPhase">Relax</span>
+            <span class="countdown" id="calibCount"></span>
+          </div>
+          <div class="lantern-wrap">
+            <div class="lantern" id="lantern"><div class="flame"></div></div>
+          </div>
+          <p class="calib-instruction" id="calibInstruction">Look at the screen and blink normally.</p>
+          <p class="calib-sub" id="calibSub"></p>
+          <div class="live-meter"><span id="calibMeter"></span><i class="meter-mark"></i></div>
+          <p class="read-aloud" id="readAloud" hidden>“Good morning! Today I'd like a cup of tea, and then maybe a walk outside if the weather is nice. Later I want to call my friend and hear about their week.”</p>
+        </div>
+        <div class="calib-side">
+          <div class="cam-slot" id="camSlotSide"></div>
+          <div class="card tally">
+            <h3>Fireflies caught</h3>
+            <div id="tallyRows"></div>
+            <p class="muted small">The lantern lights 5 times for each action. Do the action when it lights.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="screen" id="s-results" hidden>
+      <div class="results-wrap">
+        <p class="eyebrow">Find your switch: results</p>
+        <h1 id="resultTitle">Your most reliable switch</h1>
+        <p class="lead" id="resultLead"></p>
+        <table class="results">
+          <thead>
+            <tr><th>Action</th><th>Worked when asked</th><th>Fired by itself</th><th>Reaction</th><th></th></tr>
+          </thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+        <p class="muted" id="resultExplain">“Fired by itself” counts presses we saw when you were not asked: while resting, talking, or doing the other actions. Fewer is better: those would be wrong choices.</p>
+        <div class="btn-row">
+          <button class="primary" id="btnUseSwitch">Start using it</button>
+          <button class="ghost" id="btnRecalib">Play the test again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home (scannable) -->
+    <section class="screen" id="s-home" hidden>
+      <div class="scan-head">
+        <h1>What would you like to do?</h1>
+        <p class="muted" id="homeHint">Wait for the highlight, then do your action.</p>
+      </div>
+      <div class="tiles" id="homeTiles"></div>
+    </section>
+
+    <!-- Talk (scannable) -->
+    <section class="screen" id="s-talk" hidden>
+      <div class="message-bar"><span id="message"></span><span class="caret"></span></div>
+      <div class="board" id="talkBoard"></div>
+    </section>
+
+    <!-- Connect Four (scannable) -->
+    <section class="screen" id="s-game" hidden>
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="drop-row" id="dropRow"></div>
+          <div class="c4" id="c4"></div>
+        </div>
+        <div class="game-side card">
+          <h2 id="gameStatus">Your turn</h2>
+          <p class="muted" id="gameHint">The highlight walks across the columns. Do your action to drop your yellow disc.</p>
+          <div class="score"><span class="disc you"></span>You <b id="scoreYou">0</b> <span class="disc cpu"></span>Computer <b id="scoreCpu">0</b></div>
+          <div class="tiles small" id="gameTiles"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings (for the person or a helper; mouse/keyboard) -->
+    <section class="screen" id="s-settings" hidden>
+      <div class="settings">
+        <h1>Settings</h1>
+        <div class="card">
+          <h2>Your switch</h2>
+          <label class="field">Action
+            <select id="setAction"></select>
+          </label>
+          <label class="field">Scan speed: <b id="setSpeedLabel"></b> per step
+            <input type="range" id="setSpeed" min="800" max="3000" step="100">
+          </label>
+          <label class="check"><input type="checkbox" id="setSound"> Sounds (a soft tick on each step)</label>
+          <label class="check"><input type="checkbox" id="setSpace"> The spacebar also works as the switch</label>
+          <p class="muted small" id="setProfileNote"></p>
+        </div>
+        <div class="card">
+          <h2>Presage API key</h2>
+          <p class="muted" id="setKeyStatus"></p>
+          <div class="key-row">
+            <input type="password" id="setKeyInput" placeholder="Paste your key" autocomplete="off">
+            <button class="ghost" id="btnSaveKey">Save key</button>
+            <button class="ghost" id="btnRemoveKey">Remove key</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Privacy and your data</h2>
+          <ul class="consent-list">
+            <li>No video is ever saved or uploaded. Telemetry is off.</li>
+            <li>Saved on this computer: your switch settings, and the numbers (face points, blink/talking flags, expression scores) from each “Find your switch” game, so the results can be checked and replayed.</li>
+            <li>When the camera is on, the SDK contacts Presage to check the key and credits. Nothing else leaves this computer. Speech uses your computer's own voices.</li>
+          </ul>
+          <p class="muted small" id="setDataDir"></p>
+          <div class="btn-row">
+            <button class="ghost" id="btnOpenData">Open data folder</button>
+            <button class="danger" id="btnDeleteAll">Delete all my data</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="primary" id="btnSettingsBack">Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- The live camera view moves between screens -->
+  <div class="cam" id="cam">
+    <canvas id="camCanvas" width="640" height="360"></canvas>
+    <div class="cam-badge" id="camBadge">LIVE</div>
+    <div class="cam-msg" id="camMsg"></div>
+  </div>
+
+  <div class="press-flash" id="pressFlash"></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../../dist/app.js"></script>
+</body>
+</html>
