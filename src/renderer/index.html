@@ -31,6 +31,8 @@
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M3 8.5a9 9 0 0 1 2.5-4.5M21 8.5a9 9 0 0 0-2.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
       <symbol id="a-blink" viewBox="0 0 24 24"><path d="M3 12.5q9 6 18 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6.5 15.2l-1.3 2M12 16.4v2.4M17.5 15.2l1.3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
       <symbol id="a-brow" viewBox="0 0 24 24"><path d="M4 7.5q4-3.5 8 0M12 7.5q4-3.5 8 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><ellipse cx="8" cy="14" rx="3.2" ry="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="16" cy="14" rx="3.2" ry="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
       <symbol id="a-mouth" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="7" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
@@ -53,6 +55,7 @@
     </div>
     <div class="top-actions">
       <button class="ghost" id="btnStopCam" hidden>Turn camera off</button>
+      <button class="ghost theme-btn" id="btnTheme" title="Light or dark"><svg class="ico moon"><use href="#i-moon"/></svg><svg class="ico sun"><use href="#i-sun"/></svg></button>
       <button class="ghost icon-btn" id="btnSettings"><svg class="ico"><use href="#i-gear"/></svg><span>Settings</span></button>
     </div>
   </header>
@@ -63,37 +66,27 @@
       <div class="wrap">
         <div class="hero">
           <div class="hero-text">
-            <p class="eyebrow">An accessibility switch · built on Presage SmartSpectra</p>
-            <h1 class="display">Your face is<br>the <span class="hl">button</span>.</h1>
-            <p class="lead">People who can't use a keyboard, mouse or touch screen use a <b>switch</b>: one button, and a highlight that steps through the choices. One Switch turns your webcam into that switch, using the one face action <b>your</b> body does most reliably, found and measured in a 2½-minute game.</p>
+            <p class="badge"><span class="badge-dot"></span>Accessibility · Free · Private</p>
+            <h1 class="display">A voice and a call bell,<span class="display-sub">for people who can't move or speak.</span></h1>
+            <p class="lead">One Switch turns your webcam into a switch you press with your face, and finds the one face movement that works for you.</p>
             <div class="cta-row">
               <button class="primary big" id="btnFind">Find my switch <svg class="ico"><use href="#i-arrow"/></svg></button>
               <button class="ghost big" id="btnSample"><svg class="ico"><use href="#i-play"/></svg>Watch a recorded session<span class="dim"> · no camera</span></button>
             </div>
-            <p class="small muted cta-note">Or <button class="link" id="btnSpace">use the spacebar as the switch</button>. Free, private, runs on this computer.</p>
+            <p class="small muted cta-note">Or <button class="link" id="btnSpace">try it with the spacebar</button> · runs on this computer, nothing uploaded</p>
           </div>
 
           <div class="hero-demo" id="heroDemo" aria-label="Animated example: a smile picks Thank you">
-            <div class="demo-top">
-              <svg class="demo-face" viewBox="0 0 200 220" aria-hidden="true">
-                <path class="df-head" d="M100 14 C150 14 178 52 178 108 C178 168 144 206 100 206 C56 206 22 168 22 108 C22 52 50 14 100 14 Z"/>
-                <path class="df-brow l" d="M56 80 Q72 70 88 78"/>
-                <path class="df-brow r" d="M112 78 Q128 70 144 80"/>
-                <ellipse class="df-eye l" cx="72" cy="100" rx="11" ry="8"/>
-                <ellipse class="df-eye r" cx="128" cy="100" rx="11" ry="8"/>
-                <path class="df-nose" d="M100 108 L94 138 Q100 142 106 138"/>
-                <path class="df-mouth" d="M76 166 Q100 170 124 166"/>
-                <g class="df-dots">
-                  <circle cx="64" cy="166" r="3"/><circle cx="76" cy="160" r="3"/><circle cx="88" cy="158" r="3"/><circle cx="100" cy="157" r="3"/><circle cx="112" cy="158" r="3"/><circle cx="124" cy="160" r="3"/><circle cx="136" cy="166" r="3"/>
-                </g>
-              </svg>
-              <div class="demo-side">
-                <p class="demo-label">Your switch</p>
-                <div class="demo-switch"><svg class="ico"><use href="#a-smile"/></svg>Smile</div>
+            <div class="demo-cam">
+              <svg class="demo-mesh" id="demoMesh" viewBox="0 0 320 240" aria-hidden="true"></svg>
+              <span class="vf tl"></span><span class="vf tr"></span>
+              <span class="demo-live"><i></i>Face found · 30 fps</span>
+              <div class="demo-hud">
+                <div class="demo-switch"><svg class="ico"><use href="#a-smile"/></svg><span>Switch: <b>Smile</b></span></div>
                 <div class="demo-meter"><span id="demoMeter"></span></div>
-                <p class="demo-caption" id="demoCaption">Waiting for the highlight…</p>
               </div>
             </div>
+            <p class="demo-caption" id="demoCaption">Waiting for the highlight…</p>
             <div class="demo-board" id="demoBoard">
               <div class="demo-key">Yes</div><div class="demo-key">No</div><div class="demo-key">Thank you</div><div class="demo-key">Water</div>
             </div>
@@ -104,44 +97,43 @@
         <div class="section">
           <p class="eyebrow">How it works</p>
           <div class="steps3">
-            <div class="step"><span class="num">1</span><h3>Find your switch</h3><p>A short game lights a lantern and asks for each face action five times, while you also rest and talk. Every action gets a score.</p></div>
-            <div class="step"><span class="num">2</span><h3>Pick by waiting</h3><p>A bright highlight steps through the choices at a speed set from your own reaction time. Do your action when it reaches what you want.</p></div>
-            <div class="step"><span class="num">3</span><h3>Talk and play</h3><p>Say phrases out loud, spell anything, play Connect Four. Everything, including Rest, can be reached with the one switch.</p></div>
+            <div class="step"><span class="num">1</span><h3>Find your switch</h3><p>A 2½-minute game tests four face movements and scores each one.</p></div>
+            <div class="step"><span class="num">2</span><h3>Pick by waiting</h3><p>A highlight steps through the choices. Move when it's on yours.</p></div>
+            <div class="step"><span class="num">3</span><h3>Speak, call, play</h3><p>Say phrases out loud, ring a call bell, play Connect Four.</p></div>
           </div>
         </div>
 
         <div class="section">
-          <p class="eyebrow">Four face actions, measured, not guessed</p>
-          <h2 class="section-title">Bodies differ. The game finds what works for yours.</h2>
+          <p class="eyebrow">Measured, not guessed</p>
+          <h2 class="section-title">Every body is different. It finds what works for yours.</h2>
           <div class="actions4">
-            <div class="act"><svg class="act-ico"><use href="#a-blink"/></svg><h3>Long blink</h3><p>Eyes closed longer than a natural blink.</p><div class="act-score"><span class="bar"><i style="width:80%"></i></span>4 of 5 · fired by itself once</div></div>
-            <div class="act"><svg class="act-ico"><use href="#a-brow"/></svg><h3>Eyebrow raise</h3><p>Brows lift away from the eye corners.</p><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · never by itself</div></div>
-            <div class="act"><svg class="act-ico"><use href="#a-mouth"/></svg><h3>Open mouth</h3><p>Mouth held open, longer than speech.</p><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · once while talking</div></div>
-            <div class="act best"><svg class="act-ico"><use href="#a-smile"/></svg><h3>Smile <span class="tag">Chosen</span></h3><p>The SDK's smile (happy) score.</p><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · never by itself · 0.57 s</div></div>
+            <div class="act"><svg class="act-ico"><use href="#a-blink"/></svg><h3>Long blink</h3><div class="act-score"><span class="bar"><i style="width:80%"></i></span>4 of 5 · 1 false press</div></div>
+            <div class="act"><svg class="act-ico"><use href="#a-brow"/></svg><h3>Eyebrow raise</h3><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · no false presses</div></div>
+            <div class="act"><svg class="act-ico"><use href="#a-mouth"/></svg><h3>Open mouth</h3><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · 1 false press</div></div>
+            <div class="act best"><svg class="act-ico"><use href="#a-smile"/></svg><h3>Smile <span class="tag">Chosen</span></h3><div class="act-score"><span class="bar"><i style="width:100%"></i></span>5 of 5 · no false presses</div></div>
           </div>
-          <p class="small muted">Scores from a real session (the recorded one you can watch). Yours will be different, and that is the point.</p>
+          <p class="small muted">From a real session, the one you can watch. Yours will differ.</p>
         </div>
 
         <div class="section two-col">
           <div class="info-card">
             <p class="eyebrow">Who it's for</p>
-            <h3>Anyone who can't use their hands, or can't right now</h3>
-            <p>Built first for people with motor disabilities: after a stroke, with ALS, cerebral palsy or a spinal injury, for whom switch access is everyday life. It also helps anyone whose hands are busy or out of action: a broken wrist, RSI, cooking, eating, holding a child.</p>
+            <h3>People who can't use their hands, and often can't speak</h3>
+            <p>After a stroke, with ALS, cerebral palsy or a spinal injury. No special hardware: just the webcam you have.</p>
           </div>
           <div class="info-card">
             <p class="eyebrow">Private by design</p>
             <ul class="ticks">
-              <li><svg class="ico"><use href="#i-check"/></svg><span><b>No video is saved or uploaded.</b> The camera picture is shown only to you.</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span>Only numbers from the "Find your switch" game are kept, on this computer. Delete them any time.</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span>No accounts, no analytics. SDK telemetry is off. Speech uses your computer's own voices.</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span>Bring your own free Presage key for live use; it's stored encrypted, in Settings.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>No video is saved or uploaded.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>No accounts, no analytics, telemetry off.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>Your own Presage key, stored encrypted.</span></li>
             </ul>
           </div>
         </div>
 
         <footer class="foot">
           <span><svg class="logo sm"><use href="#i-logo"/></svg>One Switch · built with the Presage SmartSpectra SDK</span>
-          <span>An everyday accessibility tool, not a medical device. It makes no diagnosis.</span>
+          <span>Not a medical device. It makes no diagnosis.</span>
         </footer>
       </div>
     </section>
@@ -155,10 +147,9 @@
         <div class="consent-grid">
           <div class="card">
             <ul class="ticks">
-              <li><svg class="ico"><use href="#i-camera"/></svg><span>The <b>Presage SmartSpectra SDK</b> reads face points, blinks, talking and expressions from your camera, on this computer.</span></li>
-              <li><svg class="ico"><use href="#i-lock"/></svg><span><b>No video is saved or uploaded.</b> The live picture is shown only to you.</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span>Only numbers from the "Find your switch" game are saved, on this computer. You can delete them in Settings. SDK telemetry is off.</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span>When the camera starts, the SDK contacts Presage to check your key and credits. <b>Turn camera off</b> is always in the top bar.</span></li>
+              <li><svg class="ico"><use href="#i-camera"/></svg><span>The <b>Presage SmartSpectra SDK</b> reads your face points, blinks and expressions, on this computer.</span></li>
+              <li><svg class="ico"><use href="#i-lock"/></svg><span><b>No video is saved or uploaded.</b> Only the game's numbers are kept, and you can delete them.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>The SDK contacts Presage only to check your key. <b>Turn camera off</b> is always one click away.</span></li>
             </ul>
           </div>
           <div class="card">
@@ -185,7 +176,7 @@
           <div class="check-side card">
             <p class="eyebrow">Step 2 of 3 · Camera check</p>
             <h2>Can the camera see you?</h2>
-            <p class="muted">Sit how you'll sit when you use it. Face the camera, with light <b>in front of</b> you (a window or lamp), not behind.</p>
+            <p class="muted">Face the camera, with light <b>in front of</b> you.</p>
             <ul class="checks">
               <li id="ckFace"><span class="dot"></span><span class="ck-text">Looking for your face…</span></li>
               <li id="ckLight"><span class="dot"></span><span class="ck-text">Light</span></li>
@@ -287,6 +278,16 @@
       </div>
     </section>
 
+    <!-- Call for help (scannable: one item, any press stops it) -->
+    <section class="screen scan-screen" id="s-call" hidden>
+      <div class="wrap">
+        <div class="call-ring"><svg class="ico"><use href="#i-bell"/></svg></div>
+        <h1 class="call-title">Calling for help</h1>
+        <p class="call-sub">“I need help, please come.” It repeats until it's stopped.</p>
+        <div class="tiles small call-stop" id="callTiles"></div>
+      </div>
+    </section>
+
     <!-- Settings (for the person or a helper; mouse/keyboard) -->
     <section class="screen" id="s-settings" hidden>
       <div class="wrap">
@@ -307,7 +308,7 @@
           </div>
           <div class="card">
             <h2>Presage API key</h2>
-            <p class="muted">Live camera use needs your own free key from <b>physiology.presagetech.com</b>. It is stored encrypted on this computer. Without one, you can still watch the recorded session or use the spacebar.</p>
+            <p class="muted">Needed for the live camera. Get a free key at <b>physiology.presagetech.com</b>. It is stored encrypted on this computer.</p>
             <p class="key-state" id="setKeyStatus"></p>
             <div class="key-row">
               <input type="password" id="setKeyInput" placeholder="Paste your key" autocomplete="off">
@@ -319,8 +320,8 @@
             <h2>Privacy and your data</h2>
             <ul class="ticks">
               <li><svg class="ico"><use href="#i-lock"/></svg><span>No video is ever saved or uploaded. Telemetry is off.</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span>Saved on this computer: your switch settings, and the numbers (face points, blink and talking flags, expression scores) from each “Find your switch” game, so the results can be checked and replayed.</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span>When the camera is on, the SDK contacts Presage to check the key and credits. Nothing else leaves this computer. Speech uses your computer's own voices.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>Kept on this computer: your switch settings and the numbers from each “Find your switch” game.</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span>The SDK contacts Presage only to check your key. Speech uses your computer's own voices.</span></li>
             </ul>
             <p class="muted small" id="setDataDir"></p>
             <div class="btn-row">

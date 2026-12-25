@@ -30,6 +30,7 @@ let fpsCount = 0;
 
 // ---------------------------------------------------------------- helpers
 function show(screen) {
+  if (screen !== 'call') stopCallSound();
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== `s-${screen}`;
   if (screen !== 'settings') state.prevScreen = screen;
   state.screen = screen;
@@ -627,7 +628,7 @@ function armDetector() {
   useDetector = new SwitchDetector(state.profile.action, { threshold: t.threshold, release: t.release });
 }
 
-const isScanScreen = () => ['home', 'talk', 'game'].includes(state.screen);
+const isScanScreen = () => ['home', 'talk', 'game', 'call'].includes(state.screen);
 
 function handlePress(press) {
   flash();
@@ -755,16 +756,17 @@ function openHome() {
   show('home');
   armDetector();
   const items = [
-    { id: 'talk', icon: 'i-talk', label: 'Talk', sub: 'Say phrases out loud, or spell anything', run: openTalk },
-    { id: 'game', icon: 'i-game', label: 'Connect Four', sub: 'Play against the computer', run: openGame },
-    { id: 'rest', icon: 'i-moon', label: 'Rest', sub: 'Stop the highlight until you do your action', run: startRest },
-    { id: 'recal', icon: 'i-target', label: 'Find my switch again', sub: 'The 2½-minute test', run: () => askRecalibrate(items[3]) },
+    { id: 'call', icon: 'i-bell', label: 'Call for help', sub: 'Rings and says "I need help"', run: openCall, cls: 'call' },
+    { id: 'talk', icon: 'i-talk', label: 'Talk', sub: 'Say phrases out loud', run: openTalk },
+    { id: 'game', icon: 'i-game', label: 'Connect Four', sub: 'Play the computer', run: openGame },
+    { id: 'rest', icon: 'i-moon', label: 'Rest', sub: 'Pause until you move', run: startRest },
+    { id: 'recal', icon: 'i-target', label: 'Find my switch again', sub: 'The 2½-minute test', run: () => askRecalibrate(items.find((x) => x.id === 'recal')) },
   ];
   const wrap = $('homeTiles');
   wrap.innerHTML = '';
   for (const it of items) {
     const el = document.createElement('div');
-    el.className = 'tile';
+    el.className = `tile ${it.cls || ''}`;
     el.innerHTML = `<svg class="t-ico"><use href="#${it.icon}"/></svg><span>${it.label}</span><span class="sub">${it.sub}</span>`;
     el.onclick = () => it.run();
     wrap.appendChild(el);
@@ -773,7 +775,7 @@ function openHome() {
   resting = false;
   recalAsked = 0;
   $('homeHint').textContent = state.mode === 'live'
-    ? 'Wait for the highlight, then do your action. Chatting with someone? Pick Rest first, so a smile in conversation picks nothing.'
+    ? 'Wait for the highlight, then do your action. Chatting? Pick Rest first.'
     : 'Wait for the highlight, then press the spacebar.';
   setScanLayout([items], { linear: true });
 }
@@ -804,6 +806,57 @@ function askRecalibrate(it) {
   }, RECAL_CONFIRM_MS);
 }
 
+// ---------------------------------------------------------------- call for help
+// A call bell pressed with the face: a loud chime and a spoken request, repeated until the person
+// (with their switch) or a helper (mouse, keyboard) stops it. Always audible, even with sounds off.
+let callTimer = null;
+function alarm() {
+  try {
+    audio = audio || new AudioContext();
+    const t0 = audio.currentTime;
+    [0, 0.32, 0.64].forEach((d, i) => {
+      const o = audio.createOscillator();
+      const g = audio.createGain();
+      o.type = 'triangle';
+      o.frequency.value = i === 1 ? 660 : 880;
+      g.gain.setValueAtTime(0.0001, t0 + d);
+      g.gain.exponentialRampToValueAtTime(0.35, t0 + d + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.28);
+      o.connect(g).connect(audio.destination);
+      o.start(t0 + d);
+      o.stop(t0 + d + 0.3);
+    });
+  } catch { /* audio unavailable */ }
+}
+function ringOnce() {
+  alarm();
+  setTimeout(() => { if (callTimer) speak('I need help, please come.'); }, 1100);
+}
+function stopCallSound() {
+  if (!callTimer) return;
+  clearInterval(callTimer);
+  callTimer = null;
+  try { speechSynthesis.cancel(); } catch { /* no voices */ }
+}
+function openCall() {
+  show('call');
+  armDetector();
+  const items = [{ label: "I'm OK now, stop", icon: 'i-check', run: () => { stopCallSound(); openHome(); } }];
+  const wrap = $('callTiles');
+  wrap.innerHTML = '';
+  for (const it of items) {
+    const el = document.createElement('div');
+    el.className = 'tile';
+    el.innerHTML = `<svg class="t-ico"><use href="#${it.icon}"/></svg><span>${it.label}</span>`;
+    el.onclick = () => it.run();
+    wrap.appendChild(el);
+    it.el = el;
+  }
+  setScanLayout([items], { linear: true });
+  callTimer = setInterval(ringOnce, 6000);
+  ringOnce();
+}
+
 function startRest() {
   resting = true;
   renderScan();
@@ -811,7 +864,12 @@ function startRest() {
 }
 
 // ---------------------------------------------------------------- talk
-const PHRASES = ['Yes', 'No', 'Thank you', 'Please wait', 'I need help', 'Can you come here?', "I'm comfortable", "Let's play a game"];
+const PHRASE_GROUPS = [
+  { label: 'Quick', phrases: ['Yes', 'No', 'Thank you', 'Please wait'] },
+  { label: 'Needs', phrases: ['Water, please', 'Toilet, please', 'Turn me over', 'Too hot', 'Too cold'] },
+  { label: 'Feelings', phrases: ["I'm in pain", "I'm tired", "I'm OK", "I'm uncomfortable"] },
+  { label: 'People', phrases: ['I love you', 'Call my family', 'Can you come here?', "Let's play a game"] },
+];
 const LETTER_ROWS = ['E T A O I N', 'S H R D L U', 'C M F W Y P', 'V B G K Q J X Z'];
 let message = '';
 
@@ -835,9 +893,13 @@ function openTalk() {
   const board = $('talkBoard');
   board.innerHTML = '';
   const rows = [];
-  const addRow = (items) => {
+  const addRow = (items, label = '', kind = '') => {
     const rowEl = document.createElement('div');
-    rowEl.className = 'board-row';
+    rowEl.className = `board-row ${kind}`;
+    const lab = document.createElement('span');
+    lab.className = 'row-label';
+    lab.textContent = label;
+    rowEl.appendChild(lab);
     for (const it of items) {
       const el = document.createElement('div');
       el.className = `key ${it.cls || ''}`;
@@ -851,16 +913,15 @@ function openTalk() {
     items.rowEl = rowEl;
     rows.push(items);
   };
-  addRow(PHRASES.slice(0, 4).map((p) => ({ label: p, cls: 'phrase', run: () => { setMessage(p); speak(p); } })));
-  addRow(PHRASES.slice(4).map((p) => ({ label: p, cls: 'phrase', run: () => { setMessage(p); speak(p); } })));
-  for (const r of LETTER_ROWS) addRow(r.split(' ').map((ch) => ({ label: ch, run: () => setMessage(message + ch) })));
+  for (const g of PHRASE_GROUPS) addRow(g.phrases.map((p) => ({ label: p, cls: 'phrase', run: () => { setMessage(p); speak(p); } })), g.label);
+  for (const r of LETTER_ROWS) addRow(r.split(' ').map((ch) => ({ label: ch, run: () => setMessage(message + ch) })), '', 'letters');
   addRow([
     { label: 'Space', cls: 'action', run: () => setMessage(message + ' ') },
     { label: 'Delete', cls: 'action', run: () => setMessage(message.slice(0, -1)) },
     { label: 'Speak', icon: 'i-speaker', cls: 'action', run: () => speak(message) },
     { label: 'Clear', cls: 'action', run: () => setMessage('') },
     { label: 'Home', icon: 'i-home', cls: 'action', run: openHome },
-  ]);
+  ], '', 'actions');
   setMessage(message);
   setScanLayout(rows);
 }
@@ -1118,9 +1179,35 @@ $('btnRecalib').onclick = () => (state.mode === 'live' ? startCalibration() : st
   const say = $('demoSay');
   const TARGET = 2;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A sparse face-landmark mesh, like the points the SDK tracks. Mouth points move when "smiling".
+  const mesh = $('demoMesh');
+  const NS = 'http://www.w3.org/2000/svg';
+  const cx = 160, cy = 104;
+  const pts = [];
+  const add = (x, y, cls = '') => pts.push({ x, y, cls });
+  for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2; add(cx + 58 * Math.cos(a), cy + 4 + 76 * Math.sin(a) * (Math.sin(a) > 0 ? 1 : 0.9)); }
+  for (let i = 0; i < 5; i++) { add(cx - 50 + i * 9, cy - 34 - Math.sin((i / 4) * Math.PI) * 6, 'brow'); add(cx + 14 + i * 9, cy - 34 - Math.sin((i / 4) * Math.PI) * 6, 'brow'); }
+  for (const ex of [cx - 32, cx + 32]) for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; add(ex + 12 * Math.cos(a), cy - 14 + 5 * Math.sin(a), 'eye'); }
+  for (let i = 0; i < 5; i++) add(cx, cy - 6 + i * 8);
+  for (let i = -2; i <= 2; i++) add(cx + i * 6, cy + 30 - Math.abs(i) * 1.5);
+  const mouth = [];
+  for (let i = 0; i < 10; i++) {
+    const t = i / 9, x = cx - 28 + t * 56, curve = Math.sin(t * Math.PI);
+    mouth.push({ i: pts.length, x, rest: cy + 48 + (i % 2 ? 3 : -3) * curve, smile: cy + 46 - 12 * (1 - curve) + (i % 2 ? 10 : 2) * curve });
+    add(x, cy + 48, 'mouth');
+  }
+  const dots = pts.map((p) => {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('r', p.cls ? 2.4 : 1.9); c.setAttribute('class', p.cls);
+    c.style.cx = `${p.x}px`; c.style.cy = `${p.y}px`;
+    mesh.appendChild(c); return c;
+  });
+  const setSmile = (on) => mouth.forEach((m) => { dots[m.i].style.cy = `${on ? m.smile : m.rest}px`; });
+  setSmile(false);
   const set = (i, { smile = false, level = 0, picked = false, text = '' } = {}) => {
     keys.forEach((k, j) => { k.classList.toggle('on', j === i); k.classList.toggle('picked', picked && j === i); });
     demo.classList.toggle('smiling', smile);
+    setSmile(smile);
     meter.style.width = `${level * 100}%`;
     say.classList.toggle('show', picked);
     caption.textContent = text;
@@ -1145,6 +1232,13 @@ $('btnRecalib').onclick = () => (state.mode === 'live' ? startCalibration() : st
   };
   tick();
 }());
+
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('oneswitch-theme', t); } catch { /* storage unavailable */ }
+}
+applyTheme((() => { try { return localStorage.getItem('oneswitch-theme') || 'light'; } catch { return 'light'; } })());
+$('btnTheme').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 
 (async function init() {
   const saved = await api.profile.get();
