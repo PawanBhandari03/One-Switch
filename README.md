@@ -19,6 +19,15 @@ One Switch makes the switch out of a face action, read through an ordinary webca
 
 Light and dark themes, large targets, and the Atkinson Hyperlegible typeface.
 
+| | |
+|---|---|
+| ![The start screen](docs/screens/welcome.png) | ![Home: Call for help, Talk, Connect Four, Rest](docs/screens/home.png) |
+| **Start screen** | **Home**: the highlight steps through the tiles |
+| ![Talk: phrases grouped Quick, Needs, Feelings, People, and a keyboard](docs/screens/talk.png) | ![Calling for help](docs/screens/call.png) |
+| **Talk**: phrases by group, or spell anything | **Call for help**: repeats until stopped |
+| ![Find your switch results: four scorecards](docs/screens/results.png) | ![Connect Four](docs/screens/game.png) |
+| **Your results**: each action measured | **Connect Four**, one press per move |
+
 Built for the DEV × Presage SmartSpectra SDK Challenge: Round Two.
 
 ## How it uses SmartSpectra
