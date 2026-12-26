@@ -1192,7 +1192,8 @@ $('btnStart').onclick = startCamera;
 $('btnFind').onclick = () => { show('consent'); refreshWelcome(); };
 $('btnConsentBack').onclick = () => show('welcome');
 $('btnKeySettings').onclick = openSettings;
-$('btnBrand').onclick = () => { if (state.mode === 'none') show('welcome'); };
+// The logo always goes back to the start page, like Exit (it also turns the camera off).
+$('btnBrand').onclick = () => { if (state.mode === 'none') show('welcome'); else stopCamera(); };
 $('btnSample').onclick = startSample;
 $('btnSpace').onclick = () => { state.mode = 'space'; openHome(); };
 $('btnStopCam').onclick = stopCamera;
