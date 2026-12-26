@@ -14,9 +14,9 @@ For many people that isn't a thought experiment. People with ALS, cerebral palsy
 
 **One Switch turns an ordinary webcam into that switch**, using the Presage SmartSpectra SDK. And instead of guessing which face action to use, it **measures**:
 
-1. **Find your switch** (a 2½-minute game). A lantern lights up five times for each of four actions: a long blink, an eyebrow raise, an open mouth, a smile. Every time you do it, a firefly is caught. Then you read a sentence out loud. At the end, each action gets a scorecard: how often it **worked when asked**, how often it **fired by itself** (while resting, talking, or doing the other actions), and how fast you were.
+1. **Find your switch** (a 3-minute game). A lantern lights up five times for each of four actions: a long blink, an eyebrow raise, an open mouth, a smile. Every time you do it, a firefly is caught. Then you read a sentence out loud. At the end, each action gets a scorecard: how often it **worked when asked**, how often it **fired by itself** (while resting, talking, or doing the other actions), and how fast you were.
 2. **Pick by waiting.** The most reliable action becomes your switch, and the scan speed is set from *your* reaction time.
-3. **Call, talk and play.** **Call for help** rings a chime and says "I need help, please come." until someone comes and picks "I'm OK now, stop". **Talk** says phrases out loud, grouped the way the day goes: Quick (yes, no, thank you), Needs (water, toilet, turn me over, too hot, too cold), Feelings (I'm in pain, I'm tired) and People (I love you, call my family), or spells anything on a scanning keyboard. **Connect Four** against the computer, one press per move. And **Rest** stops the highlight until you want it back.
+3. **Call, talk and play.** **Call for help** rings a chime and says "I need help, please come." until someone comes and picks "I'm OK now, stop". **Talk** says phrases out loud, grouped the way the day goes: Quick (yes, no, thank you), Needs (water, toilet, turn me over, too hot, too cold), Feelings (I'm in pain, I'm tired) and People (I love you, call my family), or spells anything on a scanning keyboard. Family or carers can edit every phrase in Settings, so the board fits the person. **Connect Four** against the computer, one press per move. And **Rest** stops the highlight until you want it back.
 
 <!-- RESULTS SCREENSHOT -->
 
@@ -24,7 +24,7 @@ For many people that isn't a thought experiment. People with ALS, cerebral palsy
 
 <!-- VIDEO EMBED: {% embed https://youtu.be/XXXX %} -->
 
-**Try it without a camera or a key:** download One Switch from the [GitHub Release](https://github.com/PawanBhandari03/One-Switch/releases/latest) and click **Watch a recorded session**. It replays a real "Find your switch" session of mine (numbers only: face points and scores, no video) through the same code a live one uses, and ends on its real results. Or click **try it with the spacebar** to try the scanning, the call bell, Talk and Connect Four. (Windows may say "Windows protected your PC" because the app isn't code-signed: **More info → Run anyway**.)
+**Try it without a camera or a key:** download One Switch from the [GitHub Release](https://github.com/PawanBhandari03/One-Switch/releases/latest) and click **Watch a recorded session**. It replays a real "Find your switch" session of mine (numbers only: face points and scores, no video) through the same code a live one uses (at 5×, so it takes about 30 seconds), and ends on its real results. Or click **try it with the spacebar** to try the scanning, the call bell, Talk and Connect Four. (Windows may say "Windows protected your PC" because the app isn't code-signed: **More info → Run anyway**.)
 
 ## Code
 
@@ -55,7 +55,7 @@ From the landmarks I compute three ratios that don't change when you move closer
 
 To be clear about what this is: each session sets its thresholds from itself and then scores itself (that's what the app does for every user), and I used these sessions to tune the detector. It's an honest scorecard, not an independent study. One person, one camera. A third session, recorded after the detector was final, picked Smile again (5/5, no false triggers, 0.53 s), with Eyebrow raise also at 5/5.
 
-**Then I just used it.** With the saved smile switch I spoke six phrases, spelled two letters and pressed Speak: 9 picks in 70 seconds, every one the item I meant. Then I left it scanning and talked out loud for a few minutes without trying to pick anything. **It picked a tile twice**, both times "Find my switch again", which starts the 2½-minute test. Both were real smiles in conversation. The detector did its job, but a smile switch can't tell a "pick this" smile from a friendly one. Two changes came from that:
+**Then I just used it.** With the saved smile switch I spoke six phrases, spelled two letters and pressed Speak: 9 picks in 70 seconds, every one the item I meant. Then I left it scanning and talked out loud for a few minutes without trying to pick anything. **It picked a tile twice**, both times "Find my switch again", which starts the 3-minute test. Both were real smiles in conversation. The detector did its job, but a smile switch can't tell a "pick this" smile from a friendly one. Two changes came from that:
 
 - "Find my switch again" now needs **two picks within 12 s**. One stray pick just shows "Start the test?".
 - The home screen tells you to **pick Rest before chatting**, which is what switch users already do. A smile then picks nothing until you bring the highlight back.

@@ -10,10 +10,10 @@ One Switch turns your webcam into a switch you press with your face, and finds t
 
 People who can't use a keyboard, mouse or touch screen often use a *switch*: one big button, and a highlight that steps through the choices on screen. Press when the highlight is on what you want. Switches are standard assistive technology, but they are extra hardware, and the right one depends on what your body can do reliably.
 
-One Switch makes the switch out of a face action, read through an ordinary webcam with the [Presage SmartSpectra SDK](https://smartspectra.presagetech.com/). A 2½-minute game, **Find your switch**, tests four actions (a long blink, an eyebrow raise, an open mouth, a smile) and **measures** each one: how often it works when asked, how often it fires by itself, and how fast you are. The most reliable one becomes your switch, and the scan speed is set from your own reaction time. Then you can:
+One Switch makes the switch out of a face action, read through an ordinary webcam with the [Presage SmartSpectra SDK](https://smartspectra.presagetech.com/). A 3-minute game, **Find your switch**, tests four actions (a long blink, an eyebrow raise, an open mouth, a smile) and **measures** each one: how often it works when asked, how often it fires by itself, and how fast you are. The most reliable one becomes your switch, and the scan speed is set from your own reaction time. Then you can:
 
 - **Call for help**: a chime and a spoken "I need help, please come." that repeat until someone comes and picks "I'm OK now, stop".
-- **Talk**: say phrases out loud, grouped as **Quick** (yes, no, thank you, please wait), **Needs** (water, toilet, turn me over, too hot, too cold), **Feelings** (I'm in pain, I'm tired, I'm OK, I'm uncomfortable) and **People** (I love you, call my family, can you come here?), or spell anything on a scanning keyboard. Speech uses your computer's own voices.
+- **Talk**: say phrases out loud, grouped as **Quick** (yes, no, thank you, please wait), **Needs** (water, toilet, turn me over, too hot, too cold), **Feelings** (I'm in pain, I'm tired, I'm OK, I'm uncomfortable) and **People** (I love you, call my family, can you come here?), or spell anything on a scanning keyboard. Family or carers can **edit the phrases** in Settings to fit the person. Speech uses your computer's own voices.
 - **Play Connect Four** against the computer, one switch press per move.
 - **Rest**: stop the highlight until you do your action again, so chatting and smiling pick nothing.
 
@@ -76,14 +76,14 @@ How "Find your switch" scores each action (`src/core/calibration.js`): after the
 
 ### Without a camera or an API key
 1. Download the Windows build from the [Releases page](https://github.com/PawanBhandari03/One-Switch/releases/latest) (or run from source, below). Windows may say "Windows protected your PC" because the app isn't code-signed: click **More info → Run anyway**.
-2. Click **Watch a recorded session**: a real "Find your switch" session (numbers only: face points and scores, no video) plays back through the same code as a live one, and ends with its results.
+2. Click **Watch a recorded session**: a real "Find your switch" session (numbers only: face points and scores, no video) plays back through the same code as a live one (at 5× by default; 2× and 10× in the top bar), and ends with its results.
 3. Or click **try it with the spacebar** to use scanning, Call for help, Talk and Connect Four with the spacebar as the switch.
 
 ### With your camera
 1. Get a free Presage API key at [physiology.presagetech.com](https://physiology.presagetech.com).
 2. Open **Settings**, paste the key and click **Save key** (it is stored encrypted with Windows' safeStorage).
 3. Click **Find my switch**, choose your camera, tick the consent box, click **Turn on camera**, and follow the camera check (face, light, frame rate).
-4. Play the 2½-minute game. Each time the lantern lights, do the action once, then relax.
+4. Play the 3-minute game. Each time the lantern lights, do the action once, then relax.
 5. On the results screen, click **Start using it**.
 
 **Best results:** light in front of your face (a window or lamp ahead of you, not behind), the camera at eye height, and a camera that gives 25–30 frames per second (the camera check shows it).

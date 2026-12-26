@@ -760,7 +760,7 @@ function openHome() {
     { id: 'talk', icon: 'i-talk', label: 'Talk', sub: 'Say phrases out loud', run: openTalk },
     { id: 'game', icon: 'i-game', label: 'Connect Four', sub: 'Play the computer', run: openGame },
     { id: 'rest', icon: 'i-moon', label: 'Rest', sub: 'Pause until you move', run: startRest },
-    { id: 'recal', icon: 'i-target', label: 'Find my switch again', sub: 'The 2½-minute test', run: () => askRecalibrate(items.find((x) => x.id === 'recal')) },
+    { id: 'recal', icon: 'i-target', label: 'Find my switch again', sub: 'The 3-minute test', run: () => askRecalibrate(items.find((x) => x.id === 'recal')) },
   ];
   const wrap = $('homeTiles');
   wrap.innerHTML = '';
@@ -780,7 +780,7 @@ function openHome() {
   setScanLayout([items], { linear: true });
 }
 
-// The test takes 2½ minutes, so one stray action (a smile while chatting) must not start it.
+// The test takes about 3 minutes, so one stray action (a smile while chatting) must not start it.
 // The first pick only asks; a second pick of the same tile within 12 s starts it.
 const RECAL_CONFIRM_MS = 12000;
 var recalAsked = 0;
@@ -802,7 +802,7 @@ function askRecalibrate(it) {
     recalAsked = 0;
     if (!it.el.isConnected) return;
     it.el.querySelector('span:nth-child(2)').textContent = 'Find my switch again';
-    it.el.querySelector('.sub').textContent = 'The 2½-minute test';
+    it.el.querySelector('.sub').textContent = 'The 3-minute test';
   }, RECAL_CONFIRM_MS);
 }
 
@@ -864,12 +864,43 @@ function startRest() {
 }
 
 // ---------------------------------------------------------------- talk
-const PHRASE_GROUPS = [
+const DEFAULT_PHRASES = [
   { label: 'Quick', phrases: ['Yes', 'No', 'Thank you', 'Please wait'] },
   { label: 'Needs', phrases: ['Water, please', 'Toilet, please', 'Turn me over', 'Too hot', 'Too cold'] },
   { label: 'Feelings', phrases: ["I'm in pain", "I'm tired", "I'm OK", "I'm uncomfortable"] },
   { label: 'People', phrases: ['I love you', 'Call my family', 'Can you come here?', "Let's play a game"] },
 ];
+// Family or carers can edit the phrases in Settings; they are kept on this computer (localStorage).
+const PHRASES_KEY = 'oneswitch-phrases';
+const MAX_PER_GROUP = 6;
+function loadPhrases() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PHRASES_KEY) || 'null');
+    if (Array.isArray(saved) && saved.length === DEFAULT_PHRASES.length) {
+      return DEFAULT_PHRASES.map((g, i) => ({ label: g.label, phrases: (saved[i] || []).filter((p) => typeof p === 'string' && p.trim()).slice(0, MAX_PER_GROUP) }));
+    }
+  } catch { /* fall back to the defaults */ }
+  return DEFAULT_PHRASES.map((g) => ({ label: g.label, phrases: [...g.phrases] }));
+}
+let PHRASE_GROUPS = loadPhrases();
+function renderPhraseEditor(groups = PHRASE_GROUPS) {
+  $('phraseEdit').innerHTML = groups.map((g, i) =>
+    `<label><span>${g.label}</span><textarea rows="6" data-group="${i}" spellcheck="true">${g.phrases.join('\n').replace(/</g, '&lt;')}</textarea></label>`).join('');
+}
+$('btnSavePhrases').onclick = () => {
+  const lists = [...document.querySelectorAll('#phraseEdit textarea')].map((ta) =>
+    ta.value.split('\n').map((p) => p.trim()).filter(Boolean).slice(0, MAX_PER_GROUP));
+  try { localStorage.setItem(PHRASES_KEY, JSON.stringify(lists)); } catch { /* storage unavailable */ }
+  PHRASE_GROUPS = loadPhrases();
+  renderPhraseEditor();
+  toast('Phrases saved. Talk uses them now.');
+};
+$('btnResetPhrases').onclick = () => {
+  try { localStorage.removeItem(PHRASES_KEY); } catch { /* storage unavailable */ }
+  PHRASE_GROUPS = loadPhrases();
+  renderPhraseEditor();
+  toast('Back to the default phrases.');
+};
 const LETTER_ROWS = ['E T A O I N', 'S H R D L U', 'C M F W Y P', 'V B G K Q J X Z'];
 let message = '';
 
@@ -913,7 +944,7 @@ function openTalk() {
     items.rowEl = rowEl;
     rows.push(items);
   };
-  for (const g of PHRASE_GROUPS) addRow(g.phrases.map((p) => ({ label: p, cls: 'phrase', run: () => { setMessage(p); speak(p); } })), g.label);
+  for (const g of PHRASE_GROUPS) if (g.phrases.length) addRow(g.phrases.map((p) => ({ label: p, cls: 'phrase', run: () => { setMessage(p); speak(p); } })), g.label);
   for (const r of LETTER_ROWS) addRow(r.split(' ').map((ch) => ({ label: ch, run: () => setMessage(message + ch) })), '', 'letters');
   addRow([
     { label: 'Space', cls: 'action', run: () => setMessage(message + ' ') },
@@ -1036,6 +1067,15 @@ function openGame() {
 
 // ---------------------------------------------------------------- recorded session (no camera)
 let source = null;
+// The recorded session plays fast by default (it is about 3 minutes at 1×); the viewer can pick 2×, 5× or 10×.
+let replaySpeed = 5;
+function showSpeedChip(on) {
+  $('speedChip').hidden = !on;
+  for (const b of $('speedChip').querySelectorAll('button')) b.classList.toggle('on', Number(b.dataset.speed) === replaySpeed);
+}
+for (const b of $('speedChip').querySelectorAll('button')) {
+  b.onclick = () => { replaySpeed = Number(b.dataset.speed); if (source) source.setSpeed(replaySpeed); showSpeedChip(!!source); };
+}
 
 async function startSample() {
   const text = await api.readSample();
@@ -1044,7 +1084,8 @@ async function startSample() {
   state.running = true;
   face.pts = null;
   startCalibration();
-  source = new ReplaySource(text, { speed: window.__replaySpeed || 1 }); // __replaySpeed: dev-only fast replay
+  source = new ReplaySource(text, { speed: window.__replaySpeed || replaySpeed });
+  showSpeedChip(true);
   source.on('metrics', (buf) => ingestMetrics(buf));
   source.on('validationStatus', (code, ts, hint) => onValidation(code, ts, hint));
   source.on('mark', (e) => {
@@ -1052,6 +1093,7 @@ async function startSample() {
   });
   source.on('ended', () => {
     source = null;
+    showSpeedChip(false);
     if (calib.active) finishCalibration();
   });
   source.start();
@@ -1073,6 +1115,7 @@ async function openSettings() {
   $('setSpeed').value = state.settings.intervalMs;
   $('setSpeedLabel').textContent = `${(state.settings.intervalMs / 1000).toFixed(1)} s`;
   $('setSound').checked = state.settings.sound;
+  renderPhraseEditor();
   $('setSpace').checked = state.settings.spaceSwitch;
   $('setKeyStatus').textContent = info.keySource === 'env' ? 'Using the key from the .env file (development).'
     : info.keySource === 'saved' ? 'A key is saved, encrypted, on this computer.' : 'No key yet. Get a free one at physiology.presagetech.com.';

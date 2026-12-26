@@ -136,10 +136,11 @@ class ReplaySource extends Emitter {
   async start() {
     this.running = true;
     let t0 = performance.now();
+    this._t0 = t0; this._pos0 = 0;
     let i = 0;
     const tick = () => {
       if (!this.running) return;
-      const elapsed = (performance.now() - t0) * this.speed;
+      const elapsed = this._pos0 + (performance.now() - this._t0) * this.speed;
       while (i < this.events.length && this.events[i].t <= elapsed) this._dispatch(this.events[i++]);
       if (i >= this.events.length) {
         if (!this.loop || !this.durationMs) {
@@ -147,13 +148,19 @@ class ReplaySource extends Emitter {
           this.emit('ended');
           return;
         }
-        t0 = performance.now();
+        t0 = performance.now(); this._t0 = t0; this._pos0 = 0;
         i = 0;
         this.emit('loop');
       }
       this._timer = setTimeout(tick, 20);
     };
     tick();
+  }
+
+  // Change playback speed without jumping: keep the current position, then go on at the new rate.
+  setSpeed(speed) {
+    if (this._t0 != null) { this._pos0 += (performance.now() - this._t0) * this.speed; this._t0 = performance.now(); }
+    this.speed = speed;
   }
 
   _dispatch(e) {

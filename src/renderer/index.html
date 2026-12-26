@@ -46,6 +46,7 @@
       <span class="brand-text"><b>One Switch</b><small>your face is the button</small></span>
     </button>
     <div class="chips">
+      <div class="chip speed-chip" id="speedChip" hidden><span>Speed</span><button data-speed="2">2×</button><button data-speed="5">5×</button><button data-speed="10">10×</button></div>
       <div class="chip" id="camChip" hidden><span class="live-dot"></span><span id="camChipText">Camera on</span></div>
       <div class="chip" id="faceChip" hidden><span id="faceChipText">Face</span></div>
       <div class="chip switch-chip" id="switchChip" hidden>
@@ -66,7 +67,6 @@
       <div class="wrap">
         <div class="hero">
           <div class="hero-text">
-            <p class="badge"><span class="badge-dot"></span>Accessibility · Free · Private</p>
             <h1 class="display">A voice and a call bell,<span class="display-sub">for people who can't move or speak.</span></h1>
             <p class="lead">One Switch turns your webcam into a switch you press with your face, and finds the one face movement that works for you.</p>
             <div class="cta-row">
@@ -97,7 +97,7 @@
         <div class="section">
           <p class="eyebrow">How it works</p>
           <div class="steps3">
-            <div class="step"><span class="num">1</span><h3>Find your switch</h3><p>A 2½-minute game tests four face movements and scores each one.</p></div>
+            <div class="step"><span class="num">1</span><h3>Find your switch</h3><p>A 3-minute game tests four face movements and scores each one.</p></div>
             <div class="step"><span class="num">2</span><h3>Pick by waiting</h3><p>A highlight steps through the choices. Move when it's on yours.</p></div>
             <div class="step"><span class="num">3</span><h3>Speak, call, play</h3><p>Say phrases out loud, ring a call bell, play Connect Four.</p></div>
           </div>
@@ -315,6 +315,12 @@
               <button class="primary" id="btnSaveKey">Save key</button>
             </div>
             <button class="link" id="btnRemoveKey">Remove the saved key</button>
+          </div>
+          <div class="card span2">
+            <h2>Talk phrases</h2>
+            <p class="muted small">Family or carers can change these to fit the person. One phrase per line, up to 6 in each group.</p>
+            <div class="phrase-edit" id="phraseEdit"></div>
+            <div class="btn-row"><button class="primary" id="btnSavePhrases">Save phrases</button><button class="ghost" id="btnResetPhrases">Back to the default phrases</button></div>
           </div>
           <div class="card span2">
             <h2>Privacy and your data</h2>
