@@ -1,14 +1,23 @@
+<p align="center"><img src="docs/icon.png" width="96" alt="One Switch logo"></p>
+
 # One Switch
 
-**Your webcam becomes an accessibility switch.**
+**A voice and a call bell, for people who can't move or speak.**
+
+One Switch turns your webcam into a switch you press with your face, and finds the one face movement that works for you.
+
+**[Download for Windows](https://github.com/PawanBhandari03/One-Switch/releases/latest)** · try it without a camera or an API key
 
 People who can't use a keyboard, mouse or touch screen often use a *switch*: one big button, and a highlight that steps through the choices on screen. Press when the highlight is on what you want. Switches are standard assistive technology, but they are extra hardware, and the right one depends on what your body can do reliably.
 
 One Switch makes the switch out of a face action, read through an ordinary webcam with the [Presage SmartSpectra SDK](https://smartspectra.presagetech.com/). A 2½-minute game, **Find your switch**, tests four actions (a long blink, an eyebrow raise, an open mouth, a smile) and **measures** each one: how often it works when asked, how often it fires by itself, and how fast you are. The most reliable one becomes your switch, and the scan speed is set from your own reaction time. Then you can:
 
-- **Talk**: say common phrases out loud, or spell anything on a scanning keyboard (spoken with your computer's own voices).
+- **Call for help**: a chime and a spoken "I need help, please come." that repeat until someone comes and picks "I'm OK now, stop".
+- **Talk**: say phrases out loud, grouped as **Quick** (yes, no, thank you, please wait), **Needs** (water, toilet, turn me over, too hot, too cold), **Feelings** (I'm in pain, I'm tired, I'm OK, I'm uncomfortable) and **People** (I love you, call my family, can you come here?), or spell anything on a scanning keyboard. Speech uses your computer's own voices.
 - **Play Connect Four** against the computer, one switch press per move.
-- **Rest**: stop the highlight until you do your action again.
+- **Rest**: stop the highlight until you do your action again, so chatting and smiling pick nothing.
+
+Light and dark themes, large targets, and the Atkinson Hyperlegible typeface.
 
 Built for the DEV × Presage SmartSpectra SDK Challenge: Round Two.
 
@@ -23,6 +32,19 @@ The SDK runs in Electron's main process with native camera capture at 30 frames 
 | `TALKING`, `BLINKING` | talking is shown live in the top bar; both are recorded for the validation analysis |
 | validation status (`NoFaceFound`, `TooDark`, …) | the camera check, and **no face, no scanning**: the highlight pauses whenever the face is lost, so nothing can be chosen by accident |
 
+```mermaid
+flowchart LR
+  CAM[Webcam] --> SDK["SmartSpectra SDK<br/>main process, 30 fps"]
+  SDK -->|478 landmarks| FEAT["features.js<br/>eye / brow / mouth ratios"]
+  SDK -->|happy score| SW
+  FEAT --> SW["switch.js<br/>threshold · hold · hysteresis"]
+  SDK -->|no face or too dark| PAUSE[Pause scanning]
+  SW -->|press + onset time| SCAN["scanner.js<br/>row-column scanning"]
+  SCAN --> CALL[Call for help]
+  SCAN --> TALK[Talk: speak a phrase]
+  SCAN --> GAME[Connect Four]
+```
+
 How a face action becomes a clean switch press (`src/core/switch.js`):
 
 - **Personal thresholds.** Each threshold sits between *your* resting range (from the first 20 s of the game) and *your* prompted actions, not a fixed number.
@@ -30,20 +52,29 @@ How a face action becomes a clean switch press (`src/core/switch.js`):
 - **Hysteresis and a refractory period**, so a wobbling signal can't press twice.
 - **Onset-time selection.** A press remembers when the action *started*. The scanner chooses what was highlighted at that moment, not when the hold finished, so a slower action never lands on the next item.
 
+```mermaid
+flowchart TD
+  R["Rest 20 s<br/>learn your resting range"] --> P["The lantern lights 5 times per action<br/>blink · eyebrow · mouth · smile"]
+  P --> T["Read a sentence aloud<br/>the talking test"]
+  T --> S["Replay the real detector<br/>over the whole session"]
+  S --> C["Scorecard per action<br/>hits · false presses · reaction time"]
+  C --> B["The best action becomes your switch<br/>scan speed from your reaction time"]
+```
+
 How "Find your switch" scores each action (`src/core/calibration.js`): after the game, the real detector is replayed over the **whole** session. A press inside an action's own prompt window is a hit. A press during rest, while talking, or while doing one of the other actions is a **false trigger**: the switch firing by itself. The ranking rewards hits, punishes false triggers and breaks ties by reaction time. See [docs/VALIDATION.md](docs/VALIDATION.md) for the measured results.
 
 ## Try it
 
 ### Without a camera or an API key
-1. Download and run the Windows build from the Releases page (or run from source, below).
+1. Download the Windows build from the [Releases page](https://github.com/PawanBhandari03/One-Switch/releases/latest) (or run from source, below). Windows may say "Windows protected your PC" because the app isn't code-signed: click **More info → Run anyway**.
 2. Click **Watch a recorded session**: a real "Find your switch" session (numbers only: face points and scores, no video) plays back through the same code as a live one, and ends with its results.
-3. Or click **Use the spacebar as the switch** to try scanning, Talk and Connect Four with the spacebar.
+3. Or click **try it with the spacebar** to use scanning, Call for help, Talk and Connect Four with the spacebar as the switch.
 
 ### With your camera
 1. Get a free Presage API key at [physiology.presagetech.com](https://physiology.presagetech.com).
 2. Open **Settings**, paste the key and click **Save key** (it is stored encrypted with Windows' safeStorage).
-3. On the start screen, choose your camera, tick the consent box, click **Turn on camera**, and follow the camera check (face, light, frame rate).
-4. Click **Find my switch** and play the 2½-minute game. Each time the lantern lights, do the action once, then relax.
+3. Click **Find my switch**, choose your camera, tick the consent box, click **Turn on camera**, and follow the camera check (face, light, frame rate).
+4. Play the 2½-minute game. Each time the lantern lights, do the action once, then relax.
 5. On the results screen, click **Start using it**.
 
 **Best results:** light in front of your face (a window or lamp ahead of you, not behind), the camera at eye height, and a camera that gives 25–30 frames per second (the camera check shows it).

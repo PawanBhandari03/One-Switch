@@ -1,5 +1,5 @@
 ---
-title: "One Switch: my webcam finds the one face action I can do reliably, and turns it into a switch"
+title: "One Switch: a voice and a call bell for people who can't move or speak, pressed with your face"
 published: false
 tags: devchallenge, presagechallenge, ai, a11y
 ---
@@ -16,7 +16,7 @@ For many people that isn't a thought experiment. People with ALS, cerebral palsy
 
 1. **Find your switch** (a 2½-minute game). A lantern lights up five times for each of four actions: a long blink, an eyebrow raise, an open mouth, a smile. Every time you do it, a firefly is caught. Then you read a sentence out loud. At the end, each action gets a scorecard: how often it **worked when asked**, how often it **fired by itself** (while resting, talking, or doing the other actions), and how fast you were.
 2. **Pick by waiting.** The most reliable action becomes your switch, and the scan speed is set from *your* reaction time.
-3. **Talk and play.** Say phrases out loud or spell anything on a scanning keyboard. Play Connect Four against the computer, one press per move. Or choose **Rest** to stop the highlight until you want it back.
+3. **Call, talk and play.** **Call for help** rings a chime and says "I need help, please come." until someone comes and picks "I'm OK now, stop". **Talk** says phrases out loud, grouped the way the day goes: Quick (yes, no, thank you), Needs (water, toilet, turn me over, too hot, too cold), Feelings (I'm in pain, I'm tired) and People (I love you, call my family), or spells anything on a scanning keyboard. **Connect Four** against the computer, one press per move. And **Rest** stops the highlight until you want it back.
 
 <!-- RESULTS SCREENSHOT -->
 
@@ -24,11 +24,11 @@ For many people that isn't a thought experiment. People with ALS, cerebral palsy
 
 <!-- VIDEO EMBED: {% embed https://youtu.be/XXXX %} -->
 
-**Try it without a camera or a key:** download One Switch from the [GitHub Release](RELEASE_LINK) and click **Watch a recorded session**. It replays a real "Find your switch" session of mine (numbers only: face points and scores, no video) through the same code a live one uses, and ends on its real results. Or click **Use the spacebar as the switch** to try the scanning, Talk and Connect Four. (Windows may say "Windows protected your PC" because the app isn't code-signed: **More info → Run anyway**.)
+**Try it without a camera or a key:** download One Switch from the [GitHub Release](https://github.com/PawanBhandari03/One-Switch/releases/latest) and click **Watch a recorded session**. It replays a real "Find your switch" session of mine (numbers only: face points and scores, no video) through the same code a live one uses, and ends on its real results. Or click **try it with the spacebar** to try the scanning, the call bell, Talk and Connect Four. (Windows may say "Windows protected your PC" because the app isn't code-signed: **More info → Run anyway**.)
 
 ## Code
 
-[github.com/PawanBhandari03/one-switch](REPO_LINK) (MIT). The README has setup steps (Windows 10/11, Node 20+, `npm install`, `npm start`, a free Presage API key) and a "Try it" section for judges. `npm test` runs the unit tests; `npm run analyze` re-scores the latest recorded session exactly as the app does.
+[github.com/PawanBhandari03/One-Switch](https://github.com/PawanBhandari03/One-Switch) (MIT). The README has setup steps (Windows 10/11, Node 20+, `npm install`, `npm start`, a free Presage API key) and a "Try it" section for judges. `npm test` runs the unit tests; `npm run analyze` re-scores the latest recorded session exactly as the app does.
 
 ## How It Responds to Human Signals
 
@@ -62,7 +62,7 @@ To be clear about what this is: each session sets its thresholds from itself and
 
 This is also why the scorecard matters. If you smile a lot when you talk, choose the eyebrow raise.
 
-**What the first session taught me** (full details in [docs/VALIDATION.md](REPO_LINK/blob/main/docs/VALIDATION.md)):
+**What the first session taught me** (full details in [docs/VALIDATION.md](https://github.com/PawanBhandari03/One-Switch/blob/main/docs/VALIDATION.md)):
 
 - *Eyebrows scored 0 of 5.* I measured eyebrow height from the eyelid, which moves every time you blink. Measuring from the eye corners shrank the resting range several times over, and the next session scored 5 of 5 with zero false triggers.
 - *The SDK's `TALKING` flag turns on for a silent open mouth.* My first version blocked mouth and smile actions while "talking", which blocked them exactly when they were used. Now a minimum hold does that job instead.
@@ -71,7 +71,7 @@ This is also why the scorecard matters. If you smile a lot when you talk, choose
 
 ## Prize Categories
 
-**Best Accessibility or Wellbeing Use.** One Switch is built on how switch access already works (scanning, one input, the speed set to the person), and uses SmartSpectra to remove the hardware and the guesswork about which movement to use. Everything is reachable with the one switch, including Rest. Large, high-contrast targets, a bright scan highlight, sounds on each step, and Atkinson Hyperlegible, a typeface designed by the Braille Institute for low-vision readers. Consent is explicit, video never leaves the computer, and the app is honest about its limits.
+**Best Accessibility or Wellbeing Use.** One Switch is built on how switch access already works (scanning, one input, the speed set to the person), and uses SmartSpectra to remove the hardware and the guesswork about which movement to use. Everything is reachable with the one switch, including Rest and the call bell, which is the first tile so it's never more than one press away. Large, high-contrast targets, a bright scan highlight, sounds on each step, and Atkinson Hyperlegible, a typeface designed by the Braille Institute for low-vision readers. Consent is explicit, video never leaves the computer, and the app is honest about its limits.
 
 **Best Game or Interactive Experience.** "Find your switch" is a game: catch fireflies by lighting a lantern with your face, and the score is a real measurement. Then a full Connect Four played entirely with a smile (or an eyebrow, or a blink).
 
