@@ -81,6 +81,9 @@ const camEl = $('cam');
 const canvas = $('camCanvas');
 const ctx = canvas.getContext('2d');
 let previewImage = null;
+// "Face points only": the camera picture is never drawn, just the points the SDK measured (privacy,
+// and for screen recordings). Kept on this computer.
+let dotsOnly = (() => { try { return localStorage.getItem('oneswitch-dotsonly') === '1'; } catch { return false; } })();
 
 function placeCam() {
   const slot = state.screen === 'check' ? $('camSlotBig') : state.screen === 'calib' ? $('camSlotSide') : null;
@@ -119,7 +122,7 @@ function drawCam() {
   // Mirror so it feels like a mirror.
   ctx.translate(W, 0);
   ctx.scale(-1, 1);
-  if (previewImage && state.mode === 'live') ctx.drawImage(previewImage, 0, 0, W, H);
+  if (previewImage && state.mode === 'live' && !dotsOnly) ctx.drawImage(previewImage, 0, 0, W, H);
   const pts = face.pts;
   if (pts && now() - face.lastSampleAt < 600) {
     let sx;
@@ -1117,6 +1120,7 @@ async function openSettings() {
   $('setSound').checked = state.settings.sound;
   renderPhraseEditor();
   $('setSpace').checked = state.settings.spaceSwitch;
+  $('setDotsOnly').checked = dotsOnly;
   $('setKeyStatus').textContent = info.keySource === 'env' ? 'Using the key from the .env file (development).'
     : info.keySource === 'saved' ? 'A key is saved, encrypted, on this computer.' : 'No key yet. Get a free one at physiology.presagetech.com.';
   $('setDataDir').textContent = `Data folder: ${info.dataDir}`;
@@ -1135,6 +1139,7 @@ $('setSpeed').oninput = async (e) => {
   await persist();
 };
 $('setSound').onchange = async (e) => { state.settings.sound = e.target.checked; await persist(); };
+$('setDotsOnly').onchange = (e) => { dotsOnly = e.target.checked; try { localStorage.setItem('oneswitch-dotsonly', dotsOnly ? '1' : '0'); } catch { /* storage unavailable */ } };
 $('setSpace').onchange = async (e) => { state.settings.spaceSwitch = e.target.checked; await persist(); };
 $('btnSaveKey').onclick = async () => {
   try {
