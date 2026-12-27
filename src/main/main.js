@@ -17,7 +17,12 @@ const dataRoot = app.isPackaged ? app.getPath('userData') : appRoot;
 const recordingsDir = path.join(dataRoot, 'recordings');
 const profileFile = path.join(dataRoot, 'profile.json');
 const keyFile = path.join(app.getPath('userData'), 'presage-key.bin');
-const CAPTURE = { width: 1280, height: 720, fps: 30 };
+// ONESWITCH_CAPTURE=640x360 asks the camera for a smaller picture: about 4x less work, for slower
+// computers or when a screen recorder is running. Face points are ratios of the face size, so it still works.
+const CAPTURE = (() => {
+  const m = /^(\d+)x(\d+)$/.exec(process.env.ONESWITCH_CAPTURE || "");
+  return m ? { width: Number(m[1]), height: Number(m[2]), fps: 30 } : { width: 1280, height: 720, fps: 30 };
+})();
 
 let savedKey = '';
 async function loadSavedKey() {
