@@ -88,7 +88,9 @@ let dotsOnly = (() => { try { return localStorage.getItem('oneswitch-dotsonly') 
 function placeCam() {
   const slot = state.screen === 'check' ? $('camSlotBig') : state.screen === 'calib' ? $('camSlotSide') : null;
   const on = state.mode === 'live' || state.mode === 'replay';
-  camEl.classList.toggle('on', on && !['welcome', 'consent', 'settings', 'results'].includes(state.screen));
+  // Not on Talk: the board fills the window there and the box would cover keys (the top bar still shows
+  // "Face found" and the switch meter).
+  camEl.classList.toggle('on', on && !['welcome', 'consent', 'settings', 'results', 'talk'].includes(state.screen));
   if (slot) {
     slot.appendChild(camEl);
     camEl.classList.add('docked');
