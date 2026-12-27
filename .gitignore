@@ -9,3 +9,6 @@ release/
 *.log
 .DS_Store
 Thumbs.db
+
+# Drafts for posts and other writing stay off GitHub
+docs/DEV-POST*.md
