@@ -18,11 +18,13 @@ For many people that isn't a thought experiment. People with ALS, cerebral palsy
 2. **Pick by waiting.** The most reliable action becomes your switch, and the scan speed is set from *your* reaction time.
 3. **Call, talk and play.** **Call for help** rings a chime and says "I need help, please come." until someone comes and picks "I'm OK now, stop". **Talk** says phrases out loud, grouped the way the day goes: Quick (yes, no, thank you), Needs (water, toilet, turn me over, too hot, too cold), Feelings (I'm in pain, I'm tired) and People (I love you, call my family), or spells anything on a scanning keyboard. Family or carers can edit every phrase in Settings, so the board fits the person. **Connect Four** against the computer, one press per move. And **Rest** stops the highlight until you want it back.
 
-<!-- RESULTS SCREENSHOT -->
+![The results of "Find your switch": a scorecard for each of the four face actions](https://raw.githubusercontent.com/PawanBhandari03/One-Switch/main/docs/screens/results.png)
 
 ## Demo
 
-<!-- VIDEO EMBED: {% embed https://youtu.be/XXXX %} -->
+{% embed https://youtu.be/NWZaBrw7Q_s %}
+
+In the video I keep my hands in my lap the whole time. Everything is picked with an eyebrow raise.
 
 **Try it without a camera or a key:** download One Switch from the [GitHub Release](https://github.com/PawanBhandari03/One-Switch/releases/latest) and click **Watch a recorded session**. It replays a real "Find your switch" session of mine (numbers only: face points and scores, no video) through the same code a live one uses (at 5×, so it takes about 30 seconds), and ends on its real results. Or click **try it with the spacebar** to try the scanning, the call bell, Talk and Connect Four. (Windows may say "Windows protected your PC" because the app isn't code-signed: **More info → Run anyway**.)
 
@@ -55,6 +57,8 @@ From the landmarks I compute three ratios that don't change when you move closer
 
 To be clear about what this is: each session sets its thresholds from itself and then scores itself (that's what the app does for every user), and I used these sessions to tune the detector. It's an honest scorecard, not an independent study. One person, one camera. A third session, recorded after the detector was final, picked Smile again (5/5, no false triggers, 0.53 s), with Eyebrow raise also at 5/5.
 
+**And on another day, a different winner.** In the session I filmed for the demo, the game chose the **eyebrow raise**: 5 of 5, never fired by itself, 0.61 s. My smile, the winner twice before, worked only **1 time in 5** that day. The long blink worked 5 of 5 but fired by itself about 3 times a minute. If the app had just assumed "smile", it would have been nearly useless that day. That is the whole point of measuring instead of guessing: the movement that works can change from day to day, and so can the person.
+
 **Then I just used it.** With the saved smile switch I spoke six phrases, spelled two letters and pressed Speak: 9 picks in 70 seconds, every one the item I meant. Then I left it scanning and talked out loud for a few minutes without trying to pick anything. **It picked a tile twice**, both times "Find my switch again", which starts the 3-minute test. Both were real smiles in conversation. The detector did its job, but a smile switch can't tell a "pick this" smile from a friendly one. Two changes came from that:
 
 - "Find my switch again" now needs **two picks within 12 s**. One stray pick just shows "Start the test?".
@@ -73,7 +77,7 @@ This is also why the scorecard matters. If you smile a lot when you talk, choose
 
 **Best Accessibility or Wellbeing Use.** One Switch is built on how switch access already works (scanning, one input, the speed set to the person), and uses SmartSpectra to remove the hardware and the guesswork about which movement to use. Everything is reachable with the one switch, including Rest and the call bell, which is the first tile so it's never more than one press away. Large, high-contrast targets, a bright scan highlight, sounds on each step, and Atkinson Hyperlegible, a typeface designed by the Braille Institute for low-vision readers. Consent is explicit, video never leaves the computer, and the app is honest about its limits.
 
-**Best Game or Interactive Experience.** "Find your switch" is a game: catch fireflies by lighting a lantern with your face, and the score is a real measurement. Then a full Connect Four played entirely with a smile (or an eyebrow, or a blink).
+**Best Game or Interactive Experience.** "Find your switch" is a game: catch fireflies by lighting a lantern with your face, and the score is a real measurement. Then a full Connect Four game played entirely with a smile (or an eyebrow, or a blink).
 
 ## Consent and Data Handling
 
